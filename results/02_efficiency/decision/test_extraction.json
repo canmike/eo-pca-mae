@@ -1,0 +1,378 @@
+{
+  "embedding_sha256": {
+    "A_s42/e000": "92c0e3d579f5b6b1832a1abdf7ec8dac91ef2a6342f5b89e3d72924eea167fba",
+    "A_s42/e005": "25f0f4da39ca120524c0a79de69c9a531f666e1ed58b35d09cdceac998754ec2",
+    "A_s42/e010": "f59e5c56eb172f91f68945fb496b9b4ab7aeef7b85b2bd7c34e005935cc54e52",
+    "A_s42/e015": "f373cd40edacab20258d7d41fd3f83f3782811da1e0f1c5faccccb6762c2cac6",
+    "A_s42/e020": "f804f259765458665ebe63569c23a21824c66b9caeda94bd224fca83cfb93104",
+    "A_s42/e025": "9ad2bc1754a6ff2ccb4055be439190797d8b721b499c30cea77ab04e331c190e",
+    "A_s42/e030": "bf0fffcf36000456723d65f19c07d348dd7721c16f971c0df0910419a35f3226",
+    "A_s42/e035": "8c61951f93c50276d45f09f533443c77bf2b62830e402cd9312fe0aba9f23a61",
+    "A_s42/e040": "9da0a11368157f3202a402e288c90d952244a07aa64cbe14ccf739c8ae402fa0",
+    "A_s42/e045": "0aafe47e0313abf35adff9f4f3cc84441156f77961691e16711b4b6d3c445921",
+    "A_s42/e050": "221f36bae46ad7f9dd29711531918f975be3e3d65b2976122704973c01ac1e82",
+    "A_s42/e100": "67ed353e23aff7afe1dfd6f6ecff190c8f497e42ea89d4e336c736897b141a4c",
+    "A_s43/e000": "3b5e27e13e80cb6f07aed0347b56f62fdd4c641f649179ee58d88f5c25f7b47a",
+    "A_s43/e005": "29c878db4454930e3db0c2c8c2a1907f05df21309d6f9947f06e3b3596b95025",
+    "A_s43/e010": "55fcecbf42282622b51e3e775e77fca65f6bc7ad017bc9d8afdd8497619f508c",
+    "A_s43/e015": "0e8abe4f94721563abec9400689b180711ef79e32837dc517a3d4dbb635c74aa",
+    "A_s43/e020": "4b8c6dce99e1653111e2dcce7c3892834ca3c2bec3b2c72b2c456c2a4eab8775",
+    "A_s43/e025": "5b3ceab28b517626369eaae2f5c92f0564598b171964f88e9a796766dcda1aca",
+    "A_s43/e030": "14fc43fc2794696a1ed00646088af868e2b0cdca70b94db03c89d9c23768d419",
+    "A_s43/e035": "c7a09b9540e96689d4c6e534b613620cd57141bb60e9028a099cde44d2eac014",
+    "A_s43/e040": "06af234e8fc691f2789e2afc3423c287bc641533902ba84893495aa8c3f2334a",
+    "A_s43/e045": "f5d0d034ff9f5a069093f5971a949139b1580729636c3c4925b5d04393090c43",
+    "A_s43/e050": "7723b84798fbb176a998891621771defd0ad07b80375e5014fbf82378624e7d0",
+    "A_s43/e100": "5c14c0c2e8c86e0ccd66616164d945a090280b2034acd94f3332150b3329019e",
+    "A_s44/e000": "1b4d042e0af3bf2defd5166b3b2e6156d2f3aad37dd59a162c4645ea9af87df5",
+    "A_s44/e005": "e5d132813f7b0474c25383a8db9bd2d3d6cf7dc0c064a06b0d2b69036d7d7b0e",
+    "A_s44/e010": "0a16b08e39bea3b85563a5fd90b092caa8df4af43db96e274bc76a9b5c94e514",
+    "A_s44/e015": "8242e1c21cac87231f37ab857a875e5a8b8e9ba270186decf0379d14944a6b19",
+    "A_s44/e020": "8c1ab8a8db959e31aa9e0c0be9a3c7d0ea47d3088b367b06449bf72f031f1cdb",
+    "A_s44/e025": "afcaf57d3c7a3f0ae2c870fa24daabef6e126e4c63f53e2b172a64fb16008b72",
+    "A_s44/e030": "fac4f432d3babcd6600fbb222541b4d17900c76332125d9050c769a8f6e5543a",
+    "A_s44/e035": "67493e954da58dc3eac81fd8fa94477939417beea9942e4a497b20c2522b8021",
+    "A_s44/e040": "441e55f632782bb7991c2ba2a69b060e2a720fbd006c5b163f1e924517c4fdcd",
+    "A_s44/e045": "ed79a5277550c01a4b1c77c3baea31b893546627782a636bb32c443e9233adc7",
+    "A_s44/e050": "f9b3cd84b9ade80bcc9c9981002eef29d2aa6d16406cd866797e5b86c0b8aa26",
+    "A_s44/e100": "4849e6349bf492ef1150502574cf89ffc33d52a4c1e38d8edbeb921343335096",
+    "B_s42/e000": "92c0e3d579f5b6b1832a1abdf7ec8dac91ef2a6342f5b89e3d72924eea167fba",
+    "B_s42/e005": "69d496f93452fd80aff8619d947cefb9484807454e3d7ff51c185ad1c84213c6",
+    "B_s42/e010": "5c32c90fbd158908e9a94906a672d2ca1c97999a3318cae14f93c0b4c0a176af",
+    "B_s42/e015": "4ee3c3f1d9f98dc1ed493ca55d7a308adfeba70e3beef9e36db75355daf73b2b",
+    "B_s42/e020": "3cafc60b7c4ee6468617f6fe3cffeb5ed1a8563203316eba37a7b1ce1235b73b",
+    "B_s42/e025": "36db2e1f59c3ef38a8da0c1ed637f1a4605e6ed4b96f218f9c9bfaba0cc0ef03",
+    "B_s42/e030": "53991eada40b284c76505ea57f1bc01a4f87ce0bfdb1a5cdade77e03a4c9ed13",
+    "B_s42/e035": "96b0df18d816e445f04d8da5ead347e50d199b188d494530ac118dea8516ad8c",
+    "B_s42/e040": "0a2d6ef61a3435f78e0873b4a4deca31b748900180e7d616e792cd33f9ca438b",
+    "B_s42/e045": "97cab76ee86f81c1007fb076cc7423632def85a53225eccde56adfacdee5177e",
+    "B_s42/e050": "294deb4ac96b8c7c35faa332237f6d80be10f705018d71292dc0d9c497c666ca",
+    "B_s42/e100": "10ebe24b60500f28fa0232ff07255401e6b505134180ffad09a043c0936ba0a9",
+    "B_s43/e000": "3b5e27e13e80cb6f07aed0347b56f62fdd4c641f649179ee58d88f5c25f7b47a",
+    "B_s43/e005": "501434624b8708ccb77aae8370bd63dd7d6e5358fbc6513eaddcd5b18cb64d41",
+    "B_s43/e010": "3bd99e55f67ac829584dcbb1963956391c14ad7ce7855093c47f2a9a815a0f62",
+    "B_s43/e015": "0ee9df62c4730ae5bd465e74d9463c2dada4403e331bc5eb501459d8cdc46982",
+    "B_s43/e020": "73d7155d625901660d557af15bdd4e71d747d84262ae36c685a1b43a53767263",
+    "B_s43/e025": "b234e6f2e8e33054d34b8820838397beef1dc861fcd541afb99aac41d4628a4b",
+    "B_s43/e030": "93228e7c3ccc5e602faa6de7b066f80f761a10a0ae6c7850a73b9937f6816938",
+    "B_s43/e035": "0e52a1aca0fc099b103bf2ad735f5636d216c6b263679c370a0b41c2bbab52b5",
+    "B_s43/e040": "d68e9ec7f1b51a19f03439877d7edd8f4d55ea58506c5a91779b35ecef8e9828",
+    "B_s43/e045": "c0dfc6914520d0120b20d343a13625897a6fba853dc11a4095dcc154c1de03bb",
+    "B_s43/e050": "966c459c56e5a17051a4db72fac1598492d2acd6960a4bd0a77ab2899a237734",
+    "B_s43/e100": "e7cac4495be4cf64e984a88efc7e0fadf703a1c97c7b1dedaea540083d5f3eec",
+    "B_s44/e000": "1b4d042e0af3bf2defd5166b3b2e6156d2f3aad37dd59a162c4645ea9af87df5",
+    "B_s44/e005": "130bb939daefb78385fb382b56dbbbcc16b3a5397ac4ee58bf17ffe937c110b9",
+    "B_s44/e010": "ad85f3f2af064e42880b30b9efa24101c1bfb392ce6847dd8053387e07d2cd3c",
+    "B_s44/e015": "35cc8bdf03a468eb7f82f6d9d0006175af8d0ee3a903a6c13dcad6234aa00b35",
+    "B_s44/e020": "0841e8801b3088e43d0cef90e668e004d53f669c002b08d0217b40deb25786c7",
+    "B_s44/e025": "e68a1749528b651e03ede0e82e94d69561d314f52f4c8d6bdb7106a3e008005a",
+    "B_s44/e030": "0e43e8b010600b80d545a00858fba748df02615ab1d6cddccdd38c3e3ed0bc7a",
+    "B_s44/e035": "30c8586bd0a81c8fc612912e65451fc0d0b3c20b2c7d66358d1eeda45120dd50",
+    "B_s44/e040": "a1a15d92067988a7ee639e8b9d28b12cd2dcab55a350a60380f95e33970936af",
+    "B_s44/e045": "2c92e969e5676843c62821c87d704f4f145f49b67185cf166386e030682544f4",
+    "B_s44/e050": "afb56c9bf82a51172a580a53a2f5bc840a510415c0e0291a90bb13da5b225d8b",
+    "B_s44/e100": "5c08d2d2dab74c2662e8f471dd63ec6010e74653fc6cc26062138a5fc4f39100",
+    "C_s42/e000": "92c0e3d579f5b6b1832a1abdf7ec8dac91ef2a6342f5b89e3d72924eea167fba",
+    "C_s42/e005": "62ad996b741c45195ae94b2b377cff25947736170fd43718b9c023d5ede08c44",
+    "C_s42/e010": "7f226ee6faf2a385af79d6cab0d2c6af0d9770123fdbd677000d299506a1974f",
+    "C_s42/e015": "da49fb6a8bd36fcc785f94fead40448ed66f2f3653d48131b3eac43468e7ead6",
+    "C_s42/e020": "5f870b9a22d269a6eebb0925c91f0592ab46a94b8cc31efe9f707efa7c94bcda",
+    "C_s42/e025": "697082d407cfc5d2ec5ad9e7ec8c40d72556c5ed17afafcf4510832b83222242",
+    "C_s42/e030": "7a94b3d35f060a2785a10bdd19d20071a1d122268c7a83d7570e5628b132d729",
+    "C_s42/e035": "a51ca0c534f9df4d029bb24c9485e2bc325a7a9ed923b2319d8c5b0b925bbca9",
+    "C_s42/e040": "0cf00bd3bdcf9aa21f18c0c43e9196c56fc3a24f0a215f91765cd8101d2ffae9",
+    "C_s42/e045": "8f54d9f23a834a0d13578106856c2fdddebc9b7a5f5280a023019689b6712066",
+    "C_s42/e050": "07be3a03ae0e642c792aa15e3dea3c94275f742ccfa6798af56c14c91ebd214a",
+    "C_s42/e100": "25ae644bc44c55e6eac7464c5fa753d3fc0b585bab21f3d7c7b9966dbb93055a",
+    "C_s43/e000": "3b5e27e13e80cb6f07aed0347b56f62fdd4c641f649179ee58d88f5c25f7b47a",
+    "C_s43/e005": "601ddf34d0ab75a35a77792ad350d3736209a4b2137a75500ee5ff56dbc48df2",
+    "C_s43/e010": "d2e10ea221f718687bddb667f81c291ed6bfd6dfbd197c67a25876c204cd514a",
+    "C_s43/e015": "8754ac3cf2fae6582257bf67d8f6ac3b3c04b8c65a71173d3881f02dd398d832",
+    "C_s43/e020": "e812462280e0cf32469a77080d48ce876310a337b5a74fff1d57e57f88332f36",
+    "C_s43/e025": "d3911d97c2cb98ddf937230a201646e77b00dea1388363581f7a1671180236b2",
+    "C_s43/e030": "97cdb1ac9c6ed96d23fdc3cc9bddc620c6309e5af4fa36ace5297bd40bf1bf2b",
+    "C_s43/e035": "2c23a7488e73a45eaeedb90bef50c3f85431fc574555de69e176762d748d03c7",
+    "C_s43/e040": "78e31c74598afb709e01207e68b6014c7902b549528c27af02b1f4ebbea534a5",
+    "C_s43/e045": "3f759f0c52cabaa61d7af2e55cf1672b1caf40ab3827aedf8e044c048b8a009a",
+    "C_s43/e050": "f18327fd00d39c028c96ae6d2fc50d855e58d4b3e94bae817fb596e026b4da90",
+    "C_s43/e100": "f9a8b05a0114d4e15f4d272612fa92dc687689fb01df2c1fcb70bc47d122bd8b",
+    "C_s44/e000": "1b4d042e0af3bf2defd5166b3b2e6156d2f3aad37dd59a162c4645ea9af87df5",
+    "C_s44/e005": "30c702e0072b0fb0c594277c31dffa925249cd872d8b78668b5daa33597cb448",
+    "C_s44/e010": "4903d22efc2870c91f7928104d54ccaaf7d0c23644e3322d82622ae7f351c01b",
+    "C_s44/e015": "61c42f4ed355a8a9bd0b8f4fc48e52a5784540133289de1be6f9f6a65b5a01b9",
+    "C_s44/e020": "e05eba6245330e2004e08a9d04dce39dc1ad2a4e053387266a92729f33e889da",
+    "C_s44/e025": "bb99dc8b3c9a2f1a3fdfa17a225f1eff9c636aa7b98c91aa98c90257413dedb6",
+    "C_s44/e030": "0218661c840c92d569f9ff82a7fb287281f129335905566a9baaa08ae37ac762",
+    "C_s44/e035": "e9d9743df825a0e4704ab0828efd183a896eae9bb6ca98ddabf06b45b49a5c12",
+    "C_s44/e040": "3614913e03f7ed759441980ab7edf46415303ae5d12c91f2a76c168159f48ba2",
+    "C_s44/e045": "78df99a627212c6534c18566eec94cbf557610c114e7f7f5bd0051c7dc90b869",
+    "C_s44/e050": "d37e2a71327c72a07050ad871e1fdcac29b00daf07b49ac4e44e00530f507d86",
+    "C_s44/e100": "7a5e6b0d87c0a30bb20627f64ad444d7662918e3f9a6b47263c9102a06753232"
+  },
+  "provenance": {
+    "time_utc": "2026-12-15T08:31:49Z",
+    "argv": [
+      "scripts/08_extract_test.py",
+      "--config",
+      "configs/pilot02.yaml"
+    ],
+    "git": {
+      "commit": "ac355eb66d65f409ab4e85d7148bd31511a6a541",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "ac355eb66d65f409ab4e85d7148bd31511a6a541"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar01c04s01",
+      "slurm_job_id": "15995350",
+      "slurm_job_name": "p02-extract-test",
+      "cpus": 24,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_memory_gib": 79.3,
+      "cuda_runtime": "13.2",
+      "bf16": true
+    },
+    "config": {
+      "plan": "docs/plans/02_efficiency.md",
+      "results_dir": "results/02_efficiency",
+      "job_prefix": "p02-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "channels": 10
+        },
+        "B": {
+          "name": "PCA-3",
+          "projection": "pca_first3",
+          "channels": 3
+        },
+        "C": {
+          "name": "Random-3",
+          "projection": "random3",
+          "channels": 3
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "arm_order_by_seed": {
+          "42": [
+            "A",
+            "B",
+            "C"
+          ],
+          "43": [
+            "B",
+            "C",
+            "A"
+          ],
+          "44": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "efficiency",
+        "aulc_epochs": [
+          0,
+          50
+        ],
+        "nogo_below_pp": 0.5,
+        "go_min_pp": 1.0,
+        "b_vs_c_min_pp": 0.5,
+        "slower_flag_pp": -1.0,
+        "target_offset_pp": 0.5,
+        "gain_fraction": 0.9,
+        "efficiency_by_fraction": 0.5,
+        "twofold_time_ratio": 0.5,
+        "repro_flag_pp": 1.0,
+        "test_check": "GO or REDIRECT with mean test Delta_B <= 0 -> REPLICATE; never upgrade"
+      },
+      "budget": {
+        "gpu_hours": 1.0,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "02_efficiency",
+      "config_file": "configs/pilot02.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/02_efficiency",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/02_efficiency"
+      }
+    },
+    "seconds": 28.482144355773926
+  }
+}

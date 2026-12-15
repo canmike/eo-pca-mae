@@ -1,0 +1,7 @@
+{
+  "gpu_hours_used": 0.425,
+  "gpu_hours_budget": 1.0,
+  "gpu_hours_remaining": 0.575,
+  "n_gpu_jobs": 5,
+  "note": "allocation time x GPUs from sacct; includes failed, cancelled and test jobs and the pre-pilot env-check"
+}

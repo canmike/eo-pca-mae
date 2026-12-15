@@ -10,6 +10,12 @@ learning speed of a frozen MAE encoder? Arm C (three random orthonormal directio
 100: A 81.36 %, B 80.94 % (Δ −0.43 pp), no learning-speed advantage; test +0.40 pp. The spend order stopped after
 the paired screen (C, repeats and D not triggered). 0.105 of 5 GPU-hours used. Details in the memo.
 
+**Pilot 02** ([plan](docs/plans/02_efficiency.md), [memo](docs/results/02_efficiency.md)): learning speed with dense
+checkpoints, three seeds, random control. **NO-GO**: B's early learning-curve area was below A's on every seed
+(mean −0.72 pp on validation; test +0.60 pp, so any difference is < 1 pp and its sign depends on the region).
+Pilot 01's rules on three seeds give REPLICATE (differences flip sign). Seed 42 reproduced pilot 01 exactly.
+0.425 of 1 GPU-hour. Reproduce: `python scripts/run_pilot02.py` (after pilot 01's `prep` stage).
+
 Written by a Claude agent (Claude Code), 2026-12-15.
 
 ## Reproduce the pilot

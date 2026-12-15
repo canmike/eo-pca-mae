@@ -1,0 +1,540 @@
+{
+  "validation_verdict": "NO-GO",
+  "test_rule_outcome_for_reference": "REPLICATE",
+  "test_mean_delta_aulc_B": 0.5959977185488062,
+  "test_evidence": {
+    "split": "test",
+    "per_seed": {
+      "42": {
+        "seed": 42,
+        "untrained": 74.79304177207544,
+        "final": {
+          "A": 77.62115898713785,
+          "B": 78.02049196768643,
+          "C": 77.505346577064
+        },
+        "aulc": {
+          "A": 76.0139011848057,
+          "B": 77.13667946725973,
+          "C": 75.76426772326089
+        },
+        "delta_aulc_vs_A": {
+          "B": 1.1227782824540213,
+          "C": -0.2496334615448177
+        },
+        "B_minus_C_aulc": 1.372411743998839,
+        "targets": {
+          "pilot01_target": {
+            "target": 77.12115898713785,
+            "A": {
+              "first_epoch": 50,
+              "time_s": 65.49092020560056
+            },
+            "B": {
+              "first_epoch": 15,
+              "time_s": 19.46574100200087,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.2972280881210801,
+              "twofold_wallclock": true
+            },
+            "C": {
+              "first_epoch": 45,
+              "time_s": 59.867237854748964,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.9141303506929396,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 77.33834726563161,
+            "A": {
+              "first_epoch": 50,
+              "time_s": 65.49092020560056
+            },
+            "B": {
+              "first_epoch": 15,
+              "time_s": 19.46574100200087,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.2972280881210801,
+              "twofold_wallclock": true
+            },
+            "C": {
+              "first_epoch": 45,
+              "time_s": 59.867237854748964,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.9141303506929396,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 66.59114924356561,
+            "B": 67.95313088274077,
+            "C": 67.03912647607595
+          },
+          "final": {
+            "A": 68.91019099283014,
+            "B": 70.38078748057413,
+            "C": 68.47217000705503
+          },
+          "delta_aulc_B_vs_A": 1.3619816391751556,
+          "delta_final_B_vs_A": 1.4705964877439897,
+          "B_minus_C_final": 1.9086174735191008
+        }
+      },
+      "43": {
+        "seed": 43,
+        "untrained": 75.40505688477514,
+        "final": {
+          "A": 77.64324027010343,
+          "B": 77.13598694291748,
+          "C": 75.59141946864241
+        },
+        "aulc": {
+          "A": 76.36449963917306,
+          "B": 76.1928320159043,
+          "C": 75.65017389084797
+        },
+        "delta_aulc_vs_A": {
+          "B": -0.1716676232687604,
+          "C": -0.7143257483250949
+        },
+        "B_minus_C_aulc": 0.5426581250563345,
+        "targets": {
+          "pilot01_target": {
+            "target": 77.14324027010343,
+            "A": {
+              "first_epoch": 20,
+              "time_s": 29.031228752806783
+            },
+            "B": {
+              "first_epoch": 20,
+              "time_s": 26.19375814497471,
+              "qualifies": false,
+              "time_ratio_vs_A": 0.9022614360558975,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 77.41942193157061,
+            "A": {
+              "first_epoch": 20,
+              "time_s": 29.031228752806783
+            },
+            "B": {
+              "first_epoch": 20,
+              "time_s": 26.19375814497471,
+              "qualifies": false,
+              "time_ratio_vs_A": 0.9022614360558975,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 67.0473262080145,
+            "B": 66.87826169651173,
+            "C": 66.2586421107733
+          },
+          "final": {
+            "A": 69.0598134114211,
+            "B": 69.16239695200723,
+            "C": 67.8064380531677
+          },
+          "delta_aulc_B_vs_A": -0.1690645115027678,
+          "delta_final_B_vs_A": 0.1025835405861244,
+          "B_minus_C_final": 1.355958898839532
+        }
+      },
+      "44": {
+        "seed": 44,
+        "untrained": 74.43929513351223,
+        "final": {
+          "A": 78.3230738741702,
+          "B": 78.81813213666162,
+          "C": 75.16833586827069
+        },
+        "aulc": {
+          "A": 75.95159411307354,
+          "B": 76.7884766095347,
+          "C": 74.89270620620482
+        },
+        "delta_aulc_vs_A": {
+          "B": 0.8368824964611576,
+          "C": -1.0588879068687191
+        },
+        "B_minus_C_aulc": 1.8957704033298768,
+        "targets": {
+          "pilot01_target": {
+            "target": 77.8230738741702,
+            "A": {
+              "first_epoch": 100,
+              "time_s": 131.85045328363776
+            },
+            "B": {
+              "first_epoch": 45,
+              "time_s": 63.258649276569486,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.4797757436638232,
+              "twofold_wallclock": true
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 77.93469600010441,
+            "A": {
+              "first_epoch": 100,
+              "time_s": 131.85045328363776
+            },
+            "B": {
+              "first_epoch": 100,
+              "time_s": 138.4580378467217,
+              "qualifies": false,
+              "time_ratio_vs_A": 1.05011423471461,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 67.50180950790852,
+            "B": 67.47847259011618,
+            "C": 66.13121980864204
+          },
+          "final": {
+            "A": 70.60487425228801,
+            "B": 70.2803830331222,
+            "C": 68.03242161761266
+          },
+          "delta_aulc_B_vs_A": -0.023336917792335043,
+          "delta_final_B_vs_A": -0.32449121916580737,
+          "B_minus_C_final": 2.2479614155095504
+        }
+      }
+    },
+    "delta_aulc_B": {
+      "42": 1.1227782824540213,
+      "43": -0.1716676232687604,
+      "44": 0.8368824964611576
+    },
+    "delta_aulc_C": {
+      "42": -0.2496334615448177,
+      "43": -0.7143257483250949,
+      "44": -1.0588879068687191
+    },
+    "B_minus_C": {
+      "42": 1.372411743998839,
+      "43": 0.5426581250563345,
+      "44": 1.8957704033298768
+    },
+    "mean_delta_aulc_B": 0.5959977185488062,
+    "mean_delta_aulc_C": -0.6742823722462106,
+    "mean_B_minus_C": 1.2702800907950167
+  },
+  "final_verdict": "NO-GO",
+  "downgrade_reasons": [],
+  "pilot01_rules_test_check": {
+    "validation_verdict": "REPLICATE",
+    "test_delta_pp_by_seed": {
+      "42": 0.3993329805485786,
+      "43": -0.5072533271859498,
+      "44": 0.49505826249141194
+    },
+    "test_mean_delta_pp": 0.1290459719513469,
+    "test_B_minus_C_pp_by_seed": {
+      "42": 0.5151453906224219,
+      "43": 1.5445674742750697,
+      "44": 3.6497962683909293
+    },
+    "test_mean_B_minus_C_pp": 1.9031697110961403,
+    "final_verdict": "REPLICATE",
+    "downgrade_reasons": []
+  },
+  "provenance": {
+    "time_utc": "2026-12-15T08:33:44Z",
+    "argv": [
+      "scripts/11_decide_efficiency.py",
+      "test-check"
+    ],
+    "git": {
+      "commit": "ac355eb66d65f409ab4e85d7148bd31511a6a541",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "git"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "dlr-login2",
+      "slurm_job_id": null,
+      "slurm_job_name": null,
+      "cpus": 160
+    },
+    "config": {
+      "plan": "docs/plans/02_efficiency.md",
+      "results_dir": "results/02_efficiency",
+      "job_prefix": "p02-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "channels": 10
+        },
+        "B": {
+          "name": "PCA-3",
+          "projection": "pca_first3",
+          "channels": 3
+        },
+        "C": {
+          "name": "Random-3",
+          "projection": "random3",
+          "channels": 3
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "arm_order_by_seed": {
+          "42": [
+            "A",
+            "B",
+            "C"
+          ],
+          "43": [
+            "B",
+            "C",
+            "A"
+          ],
+          "44": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "efficiency",
+        "aulc_epochs": [
+          0,
+          50
+        ],
+        "nogo_below_pp": 0.5,
+        "go_min_pp": 1.0,
+        "b_vs_c_min_pp": 0.5,
+        "slower_flag_pp": -1.0,
+        "target_offset_pp": 0.5,
+        "gain_fraction": 0.9,
+        "efficiency_by_fraction": 0.5,
+        "twofold_time_ratio": 0.5,
+        "repro_flag_pp": 1.0,
+        "test_check": "GO or REDIRECT with mean test Delta_B <= 0 -> REPLICATE; never upgrade"
+      },
+      "budget": {
+        "gpu_hours": 1.0,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "02_efficiency",
+      "config_file": "configs/pilot02.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/02_efficiency",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/02_efficiency"
+      }
+    }
+  }
+}

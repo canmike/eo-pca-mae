@@ -46,7 +46,8 @@ def figure(df, cfg, split, path):
               (axes[1], "100", "epoch", "Pretraining epoch", "100-shot macro-F1 (%), mean of 5 draws"),
               (axes[2], "full", "train_time_s", "Measured training time (s)", "All-label macro-F1 (%)"))
     for ax, budget, x, xl, yl in panels:
-        ax.axvspan(lo, hi, color="#f4f4f4", zorder=0)
+        if x == "epoch":
+            ax.axvspan(lo, hi, color="#f4f4f4", zorder=0)
         for a in ARMS:
             cs = [curve(df, a, s, split, budget) for s in seeds]
             cs = [c for c in cs if not c.empty]
