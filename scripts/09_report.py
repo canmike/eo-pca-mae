@@ -116,7 +116,9 @@ def learning_curves(df: pd.DataFrame, path) -> None:
         u = full[(full["arm"] == "A") & (full["epoch"] == 0)]["macro_f1"]
         if len(u):
             ax.axhline(u.mean(), color=MUTED, linestyle="--", linewidth=1.5)
-            ax.text(ax.get_xlim()[0], u.mean(), " untrained encoder", color=MUTED, va="bottom", fontsize=8)
+            ax.annotate("untrained encoder (epoch 0)", (1.0, u.mean()), xycoords=("axes fraction", "data"),
+                        xytext=(-4, 3), textcoords="offset points", ha="right", va="bottom", color=MUTED,
+                        fontsize=8)
         for arm in ARMS:
             for seed in sorted(full[full["arm"] == arm]["seed"].unique()):
                 c = full[(full["arm"] == arm) & (full["seed"] == seed)].sort_values("epoch")

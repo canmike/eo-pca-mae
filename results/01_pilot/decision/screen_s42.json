@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "F_A": 81.36319175494121,
+  "F_B": 80.93737800304801,
+  "F_untrained": 76.60996504718577,
+  "delta_pp": -0.4258137518932017,
+  "efficiency_B": {
+    "arm": "B",
+    "seed": 42,
+    "target": 80.86319175494121,
+    "first_epoch_A": 50,
+    "first_epoch_X": 50,
+    "time_to_target_A_s": 55.50281083025038,
+    "time_to_target_X_s": 58.16922759450972,
+    "time_ratio_X_over_A": 1.048041112231492,
+    "final_X": 80.93737800304801,
+    "final_A": 81.36319175494121,
+    "qualifies": false,
+    "twofold_wallclock": false
+  },
+  "status": "stop_after_screen",
+  "next_runs": [],
+  "note": "Delta < 0.5 pp and no efficiency signal: stop after the paired screen",
+  "pairing": {
+    "all_paired": true,
+    "by_seed": {
+      "42": {
+        "body_identical": true,
+        "B_C_heads_identical": null,
+        "first_batches_identical_all_epochs": true,
+        "first_input_tensor_identical": true,
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "decision_rules_sha256": "2982eb604fd1c32b201dcec89dc7ebbcdc34c20ecf38015415650a9b76234788",
+  "provenance": {
+    "time_utc": "2026-12-15T07:04:20Z",
+    "argv": [
+      "scripts/07_decide.py",
+      "screen"
+    ],
+    "git": {
+      "commit": "34d2e583811b4897e688fc7a5dba9e45ba027109",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "git"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "dlr-login",
+      "slurm_job_id": null,
+      "slurm_job_name": null,
+      "cpus": 160
+    }
+  }
+}

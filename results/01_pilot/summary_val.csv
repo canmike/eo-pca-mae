@@ -1,0 +1,6 @@
+Arm,Paired seeds,10-shot F1,100-shot F1,Full F1,Δ vs A (pp),Accuracy,Train time,Peak VRAM
+Untrained,42,56.76 ± 1.78,68.30 ± 1.58,76.61,,82.65,0 s,
+A · Raw,42,62.89 ± 3.25,72.59 ± 1.87,81.36,,85.93,110 s,3.88 GiB
+B · PCA-3,42,64.46 ± 1.27,74.16 ± 0.84,80.94,-0.43,86.06,114 s,3.79 GiB
+C · Random-3,not run,,,,,,,
+D · Residual-7,not run,,,,,,,

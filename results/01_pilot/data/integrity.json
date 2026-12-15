@@ -1,0 +1,698 @@
+{
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "splits": {
+    "train": {
+      "manifest_entries": 16200,
+      "manifest_duplicates": 0,
+      "matched_files": 16200,
+      "unmatched_manifest_entries": [],
+      "excluded": 0,
+      "class_support": {
+        "AnnualCrop": 1788,
+        "Forest": 1309,
+        "HerbaceousVegetation": 1854,
+        "Highway": 1698,
+        "Industrial": 1659,
+        "Pasture": 1767,
+        "PermanentCrop": 1716,
+        "Residential": 1927,
+        "River": 1507,
+        "SeaLake": 975
+      },
+      "labels_equal_parent_directory": true,
+      "raster_band_count": [
+        13
+      ],
+      "raster_dtype": [
+        "uint16"
+      ],
+      "loader_vs_rasterio_exact_mismatches": 0,
+      "cache_shape": [
+        16200,
+        10,
+        64,
+        64
+      ],
+      "cache_dtype": "uint16",
+      "finite": true,
+      "integer_valued": true,
+      "min": 0.0,
+      "max": 28002.0,
+      "ids_sha256": "20a07eb31f50ed1ffd4e3e9c7c3ad12c3232d360e71a0afbd9366cfef4b3e6bf",
+      "cache_x_sha256": "a5417560072e12f966ccabd457573a3a32233cb2eb5f8e6bb1c6cc79aaa6ed1a",
+      "cache_y_sha256": "92a42d3818630bce59f3e3ba67c3eef950d2a5c19fc78420122781ddf03182d1",
+      "seconds": 25.570552587509155
+    },
+    "val": {
+      "manifest_entries": 5400,
+      "manifest_duplicates": 0,
+      "matched_files": 5400,
+      "unmatched_manifest_entries": [],
+      "excluded": 0,
+      "class_support": {
+        "AnnualCrop": 394,
+        "Forest": 614,
+        "HerbaceousVegetation": 330,
+        "Highway": 462,
+        "Industrial": 488,
+        "Pasture": 118,
+        "PermanentCrop": 477,
+        "Residential": 566,
+        "River": 662,
+        "SeaLake": 1289
+      },
+      "labels_equal_parent_directory": true,
+      "raster_band_count": [
+        13
+      ],
+      "raster_dtype": [
+        "uint16"
+      ],
+      "loader_vs_rasterio_exact_mismatches": 0,
+      "cache_shape": [
+        5400,
+        10,
+        64,
+        64
+      ],
+      "cache_dtype": "uint16",
+      "finite": true,
+      "integer_valued": true,
+      "min": 0.0,
+      "max": 28003.0,
+      "ids_sha256": "4d1cf74631ccad2e063e48878dfb18be9181af7640f954787870b8a425d9f205",
+      "cache_x_sha256": "6d57271e5fbd3e46c4dc2438e6291a2a858a07b6ed7538d774ad7badc4d14037",
+      "cache_y_sha256": "cefb57a15aadfaf26d589166c85188cba7f008ed45ef6b7d5c4947069f3efafa",
+      "seconds": 11.724231481552124
+    },
+    "test": {
+      "manifest_entries": 5400,
+      "manifest_duplicates": 0,
+      "matched_files": 5400,
+      "unmatched_manifest_entries": [],
+      "excluded": 0,
+      "class_support": {
+        "AnnualCrop": 818,
+        "Forest": 1077,
+        "HerbaceousVegetation": 816,
+        "Highway": 340,
+        "Industrial": 353,
+        "Pasture": 115,
+        "PermanentCrop": 307,
+        "Residential": 507,
+        "River": 331,
+        "SeaLake": 736
+      },
+      "labels_equal_parent_directory": true,
+      "raster_band_count": [
+        13
+      ],
+      "raster_dtype": [
+        "uint16"
+      ],
+      "loader_vs_rasterio_exact_mismatches": 0,
+      "cache_shape": [
+        5400,
+        10,
+        64,
+        64
+      ],
+      "cache_dtype": "uint16",
+      "finite": true,
+      "integer_valued": true,
+      "min": 1.0,
+      "max": 28001.0,
+      "ids_sha256": "03cce753459274b50817326de5304bd3d2eb6d5bbb65107e9887a212df9a0e9b",
+      "cache_x_sha256": "3cd77abb2b6c7c2ed973a5573388333e3783ec976980c98fff05b2c8c66384c7",
+      "cache_y_sha256": "3c0ec439089d5e5c7162ccea27382ab8efacba1a0131289b27585d05d013cff4",
+      "seconds": 11.845786333084106
+    }
+  },
+  "file_hashes": {
+    "EuroSATallBands.zip": {
+      "sha256": "751f070f9bffa2eed48b24ca2dd0b02959280c08837e8c9a5532a67ba611df59",
+      "expected": "751f070f9bffa2eed48b24ca2dd0b02959280c08837e8c9a5532a67ba611df59",
+      "match": true
+    },
+    "eurosat-spatial-train.txt": {
+      "sha256": "2db7d455afb8dcbca898ea19a00f1f90c091734efdbba89e22aaf24056da243f",
+      "expected": "2db7d455afb8dcbca898ea19a00f1f90c091734efdbba89e22aaf24056da243f",
+      "match": true
+    },
+    "eurosat-spatial-val.txt": {
+      "sha256": "6c758477604b7057a0fd990d7f6327b63b99a6725aac11a6a9d0174a7fdd8f0b",
+      "expected": "6c758477604b7057a0fd990d7f6327b63b99a6725aac11a6a9d0174a7fdd8f0b",
+      "match": true
+    },
+    "eurosat-spatial-test.txt": {
+      "sha256": "de22dec83d350cac3b3e4ca8e285cb6733c81ab94bf5bcf9213a567993402452",
+      "expected": "de22dec83d350cac3b3e4ca8e285cb6733c81ab94bf5bcf9213a567993402452",
+      "match": true
+    }
+  },
+  "band_mapping": {
+    "torchgeo_all_band_names": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B8A"
+    ],
+    "torchgeo_zero_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      12,
+      10,
+      11
+    ],
+    "configured_one_based": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      11,
+      12
+    ],
+    "match": true
+  },
+  "train_channel_stats": {
+    "B02": {
+      "mean": 1142.6336285626446,
+      "std": 337.9458856629699,
+      "min": 0.0,
+      "max": 28000.0,
+      "p01": 712.0,
+      "p99": 2282.0
+    },
+    "B03": {
+      "mean": 1077.5495603057484,
+      "std": 392.56527985823806,
+      "min": 0.0,
+      "max": 28000.0,
+      "p01": 541.0,
+      "p99": 2369.0
+    },
+    "B04": {
+      "mean": 1003.844436246142,
+      "std": 612.4224325255663,
+      "min": 0.0,
+      "max": 28000.0,
+      "p01": 294.0,
+      "p99": 2986.0
+    },
+    "B05": {
+      "mean": 1280.7304047158323,
+      "std": 562.2870059642016,
+      "min": 174.0,
+      "max": 24008.0,
+      "p01": 288.0,
+      "p99": 3046.0
+    },
+    "B06": {
+      "mean": 2130.349263192636,
+      "std": 806.8253773004782,
+      "min": 161.0,
+      "max": 26297.0,
+      "p01": 270.0,
+      "p99": 3977.0
+    },
+    "B07": {
+      "mean": 2524.053938093774,
+      "std": 1022.6354977903192,
+      "min": 142.0,
+      "max": 27665.0,
+      "p01": 260.0,
+      "p99": 4989.0
+    },
+    "B08": {
+      "mean": 2454.1940808406875,
+      "std": 1065.429214669816,
+      "min": 0.0,
+      "max": 28002.0,
+      "p01": 211.0,
+      "p99": 4937.0
+    },
+    "B8A": {
+      "mean": 2779.4117628912277,
+      "std": 1157.2872275639345,
+      "min": 105.0,
+      "max": 27999.0,
+      "p01": 207.0,
+      "p99": 5445.0
+    },
+    "B11": {
+      "mean": 1969.9227054699556,
+      "std": 958.473269794567,
+      "min": 14.0,
+      "max": 24704.0,
+      "p01": 51.0,
+      "p99": 4327.0
+    },
+    "B12": {
+      "mean": 1206.2421421832803,
+      "std": 740.618337610125,
+      "min": 1.0,
+      "max": 22210.0,
+      "p01": 29.0,
+      "p99": 3228.0
+    }
+  },
+  "train_band_correlation_subsample": {
+    "bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "corr": [
+      [
+        1.0,
+        0.94,
+        0.8742,
+        0.7432,
+        0.1686,
+        0.0422,
+        0.0453,
+        0.0185,
+        0.4999,
+        0.6413
+      ],
+      [
+        0.94,
+        1.0,
+        0.9459,
+        0.8771,
+        0.3572,
+        0.2259,
+        0.2315,
+        0.2012,
+        0.6607,
+        0.7583
+      ],
+      [
+        0.8742,
+        0.9459,
+        1.0,
+        0.9185,
+        0.3037,
+        0.1695,
+        0.1722,
+        0.1604,
+        0.7464,
+        0.8427
+      ],
+      [
+        0.7432,
+        0.8771,
+        0.9185,
+        1.0,
+        0.5772,
+        0.4454,
+        0.4359,
+        0.4415,
+        0.881,
+        0.892
+      ],
+      [
+        0.1686,
+        0.3572,
+        0.3037,
+        0.5772,
+        1.0,
+        0.9835,
+        0.9608,
+        0.9765,
+        0.66,
+        0.4619
+      ],
+      [
+        0.0422,
+        0.2259,
+        0.1695,
+        0.4454,
+        0.9835,
+        1.0,
+        0.9759,
+        0.9948,
+        0.5616,
+        0.3391
+      ],
+      [
+        0.0453,
+        0.2315,
+        0.1722,
+        0.4359,
+        0.9608,
+        0.9759,
+        1.0,
+        0.9751,
+        0.5521,
+        0.3278
+      ],
+      [
+        0.0185,
+        0.2012,
+        0.1604,
+        0.4415,
+        0.9765,
+        0.9948,
+        0.9751,
+        1.0,
+        0.5774,
+        0.3394
+      ],
+      [
+        0.4999,
+        0.6607,
+        0.7464,
+        0.881,
+        0.66,
+        0.5616,
+        0.5521,
+        0.5774,
+        1.0,
+        0.9385
+      ],
+      [
+        0.6413,
+        0.7583,
+        0.8427,
+        0.892,
+        0.4619,
+        0.3391,
+        0.3278,
+        0.3394,
+        0.9385,
+        1.0
+      ]
+    ],
+    "B08_vs_B8A": 0.9751375181962395
+  },
+  "disjoint_ids": {
+    "train-val": true,
+    "train-test": true,
+    "val-test": true
+  },
+  "fewshot": {
+    "shots": [
+      10,
+      100
+    ],
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "recipe": "numpy.random.default_rng(seed).permutation per class in label order; k-shot = first k of each class permutation (nested)"
+  },
+  "provenance": {
+    "time_utc": "2026-12-15T06:52:53Z",
+    "argv": [
+      "scripts/01_prepare_data.py",
+      "--workers",
+      "24"
+    ],
+    "git": {
+      "commit": "cb693a3429487df7ba47ca56829827c9cfd164e6",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "cb693a3429487df7ba47ca56829827c9cfd164e6"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar07c02s01",
+      "slurm_job_id": "15994686",
+      "slurm_job_name": "p01-prep",
+      "cpus": 24
+    },
+    "config": {
+      "plan": "docs/plans/01_pilot.md",
+      "results_dir": "results/01_pilot",
+      "job_prefix": "p01-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "channels": 10
+        },
+        "B": {
+          "name": "PCA-3",
+          "projection": "pca_first3",
+          "channels": 3
+        },
+        "C": {
+          "name": "Random-3",
+          "projection": "random3",
+          "channels": 3
+        },
+        "D": {
+          "name": "Residual-7",
+          "projection": "pca_last7",
+          "channels": 7
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "gain_threshold_pp": 0.5,
+        "strong_gain_pp": 2.0,
+        "clear_negative_pp": -2.0,
+        "efficiency_target_offset_pp": 0.5,
+        "efficiency_by_fraction": 0.5,
+        "twofold_time_ratio": 0.5,
+        "distinct_accuracy_margin_pp": 0.5,
+        "spend_order": [
+          "1. If A final <= A untrained (epoch 0): inspect curves, preprocessing, mask order, probe convergence; fix demonstrated bugs and rerun; if still uninformative -> INCONCLUSIVE.",
+          "2. If Delta >= 0.5 pp or B has an efficiency signal: run C at seed 42. Otherwise stop after the paired screen unless a documented failure invalidates it.",
+          "3. If B qualified for C: C at 42, then paired A/B at 43 and 44 when affordable (complete pairs first), then C at 43 and 44. Compare B and C only on common seeds.",
+          "4. D only if the primary comparisons and repeats are complete and it fits the budget; separate hypothesis, cannot rescue PCA-3."
+        ],
+        "verdict_rules_in_order": [
+          "A or B invalid, missing, or baseline uninformative -> INCONCLUSIVE",
+          "A/B differences change sign across seeds and no consistent speed signal -> REPLICATE",
+          "Mean gain < 0.5 pp and no consistent speed signal -> NO-GO (loss >= 2 pp flagged as a clear negative screen)",
+          "B shows promise but C missing -> REPLICATE",
+          "B has a distinct speed advantage (B qualifies on every A/B seed, C fails on every matched control seed) -> GO on learning efficiency",
+          "B has no distinct accuracy advantage over C, or its only gain is speed and C shares it -> REDIRECT",
+          "Mean gain >= 2 pp, or >= 0.5 pp with all three paired seeds favoring B -> GO (single-seed verdicts provisional)",
+          "Other positive result -> REPLICATE"
+        ],
+        "test_check": [
+          "Save the validation verdict before any test embedding is extracted.",
+          "One test pass: all completed arms + untrained baseline, final checkpoints, frozen probe settings; plus the preselected early B checkpoint and the same epoch for A and C for an efficiency claim.",
+          "Accuracy advantage reverses on test, or early B not within 0.5 pp of final A for a speed-only claim -> downgrade that positive recommendation to REPLICATE. Never upgrade or tune from test."
+        ]
+      },
+      "budget": {
+        "gpu_hours": 5.0,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/01_pilot"
+      }
+    },
+    "seconds": 114.03196120262146
+  }
+}
