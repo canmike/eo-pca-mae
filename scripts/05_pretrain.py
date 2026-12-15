@@ -1,6 +1,7 @@
 """Step 5 (GPU): paired MAE pretraining for one seed, then train/val embeddings at every checkpoint.
 
-    jobs/submit.sh --job-name=p01-pretrain-s42 --time=00:50:00 jobs/gpu.sbatch scripts/05_pretrain.py --seed 42 --arms A B
+    jobs/submit.sh --job-name=p01-pretrain-s42-AB --time=00:30:00 jobs/gpu.sbatch scripts/05_pretrain.py --seed 42 --arms A B
+    ... scripts/05_pretrain.py --seed 43 44 --arms C          # several seeds: seed-major order
 
 Arms in one call run one after the other in the same job, on the same GPU, with the same GPU-resident data
 cache (same hardware and caching conditions). Each arm resumes from <run>/latest.pt if present (resume = run the
@@ -29,14 +30,14 @@ from eo_pca_mae.train import ckpt_path, extract_embeddings, load_model, run_name
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--seed", type=int, nargs="+", required=True)
     ap.add_argument("--arms", nargs="+", required=True, choices=["A", "B", "C", "D"])
     ap.add_argument("--epochs", type=int, default=None, help="default: train.epochs in configs/pilot.yaml")
     args = ap.parse_args()
     t_job = time.time()
     cfg = load_config()
-    if args.seed not in cfg["train"]["seeds"]:
-        raise SystemExit(f"seed {args.seed} is not one of the configured pretraining seeds {cfg['train']['seeds']}")
+    if not set(args.seed) <= set(cfg["train"]["seeds"]):
+        raise SystemExit(f"seeds {args.seed} must be among the configured pretraining seeds {cfg['train']['seeds']}")
     epochs = args.epochs or cfg["train"]["epochs"]
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if dev.type != "cuda":
@@ -54,8 +55,8 @@ def main() -> int:
     load_s = time.time() - t0
     print(f"data on GPU: train {tuple(x_train.shape)}, val {tuple(x_val.shape)} in {load_s:.1f}s", flush=True)
 
-    for arm in args.arms:
-        name = run_name(arm, args.seed)
+    for seed, arm in [(s, a) for s in args.seed for a in args.arms]:
+        name = run_name(arm, seed)
         run_dir = cfg["paths"]["runs_dir"] / name
         emb_dir = run_dir / "emb"
         meta_path = results_path(cfg, "runs", name, "run_meta.json")
@@ -66,7 +67,7 @@ def main() -> int:
             print(f"[{name}] complete, skipping", flush=True)
             continue
         Q = projection(cfg["arms"][arm]["projection"], sp["eigenvectors"], sp["random3"])
-        summary = train_run(cfg, arm, args.seed, x_train, Q, sp["cov"], run_dir, dev, epochs=epochs,
+        summary = train_run(cfg, arm, seed, x_train, Q, sp["cov"], run_dir, dev, epochs=epochs,
                             log=lambda s: print(s, flush=True))
         if not summary["complete_training"]:
             raise RuntimeError(f"[{name}] training stopped before epoch {epochs}")
