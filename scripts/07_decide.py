@@ -32,6 +32,28 @@ def completed_runs(cfg: dict) -> dict[str, dict]:
     return out
 
 
+def pairing_check(cfg: dict, runs: dict[str, dict]) -> dict:
+    """Within each seed: same shared-body init, same B/C head init, same first batch in every epoch."""
+    out, ok = {}, True
+    for seed in sorted({m["seed"] for m in runs.values()}):
+        rs = {m["arm"]: (name, m) for name, m in runs.items() if m["seed"] == seed}
+        bodies = {a: m["init_fingerprints"]["body"] for a, (_, m) in rs.items()}
+        heads = {a: m["init_fingerprints"]["head"] for a, (_, m) in rs.items()}
+        fps = {}
+        for a, (name, _) in rs.items():
+            log = pd.read_csv(cfg["paths"]["results"] / "runs" / name / "train_log.csv")
+            fps[a] = tuple(log["first_batch_fp"])
+        first_inputs = {a: m["first_batch"]["epoch1_batch0_input"] for a, (_, m) in rs.items()}
+        res = {"body_identical": len(set(bodies.values())) == 1,
+               "B_C_heads_identical": heads.get("B") == heads.get("C") if {"B", "C"} <= set(heads) else None,
+               "first_batches_identical_all_epochs": len(set(fps.values())) == 1,
+               "first_input_tensor_identical": len(set(first_inputs.values())) == 1,
+               "arms": sorted(rs)}
+        ok &= all(v for v in res.values() if isinstance(v, bool))
+        out[str(seed)] = res
+    return {"all_paired": bool(ok), "by_seed": out}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["screen", "verdict", "test-check"])
@@ -43,7 +65,10 @@ def main() -> int:
 
     if args.action == "screen":
         s = screen(val, cfg, args.seed)
-        s.update(decision_rules_sha256=rules_hash, provenance=provenance())
+        s.update(pairing=pairing_check(cfg, completed_runs(cfg)), decision_rules_sha256=rules_hash,
+                 provenance=provenance())
+        if not s["pairing"]["all_paired"]:
+            s.update(status="invalid_pairing", next_runs=[], note="pairing check failed: fix before deciding")
         write_json(results_path(cfg, "decision", f"screen_s{args.seed}.json"), s)
         print(json.dumps({k: v for k, v in s.items() if k != "provenance"}, indent=2, default=str))
         return 0
@@ -54,6 +79,9 @@ def main() -> int:
             raise SystemExit(f"{vpath} exists: the validation verdict is frozen")
         v = verdict(val, cfg, "val")
         runs = completed_runs(cfg)
+        v["pairing"] = pairing_check(cfg, runs)
+        if not v["pairing"]["all_paired"]:
+            v.update(verdict="INCONCLUSIVE", rule=1, reason="pairing check failed (runs not validly paired)")
         final = cfg["eval"]["primary_epoch"]
         epochs_by_run = {r: {0, final} for r in runs}
         early = {}
