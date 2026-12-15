@@ -1,0 +1,8 @@
+# Data locations (outside the repo; scratch purges files older than ~30 days, so everything here is rebuildable
+# with scripts/01_prepare_data.py). Environment variables are expanded.
+# Written by a Claude agent (Claude Code), 2026-12-15.
+data_root: ${SCRATCH_DLR}/eo-pca-mae-data
+# Layout inside data_root:
+#   eurosat/   torchgeo EuroSATSpatial root (EuroSATallBands.zip, eurosat-spatial-*.txt, extracted ds/...)
+#   cache/     verified uint16 arrays per split (scripts/01_prepare_data.py) and the pixel sample (02)
+#   runs/      MAE checkpoints and cached embeddings, one folder per <arm>_s<seed>

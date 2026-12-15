@@ -1,0 +1,109 @@
+# Sentinel-2 PCA-MAE pilot: every fixed setting of docs/plans/01_pilot.md, frozen before any pretraining.
+# Scripts read this file; each run saves a resolved copy with package versions and the git revision.
+# Written by a Claude agent (Claude Code), 2026-12-15.
+plan: docs/plans/01_pilot.md
+results_dir: results/01_pilot      # small, committed evidence (manifests, fits, metrics, decisions)
+job_prefix: p01-                   # every SLURM job of this pilot is named p01-*, for the GPU ledger
+
+data:
+  dataset: EuroSATSpatial          # torchgeo.datasets.EuroSATSpatial, longitude split ~60/20/20
+  splits: [train, val, test]
+  # Same explicit band tuple for all splits. torchgeo maps names to 0-based indices of its all_band_names,
+  # where B8A is stored last; the 1-based GeoTIFF indices below are verified against direct rasterio reads.
+  bands: [B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12]
+  raster_indices_one_based: [2, 3, 4, 5, 6, 7, 8, 13, 11, 12]
+  image_size: 64
+  # Label order = torchgeo/torchvision ImageFolder order (sorted class directory names).
+  classes: [AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop,
+            Residential, River, SeaLake]
+
+spectral:
+  pixels_per_image: 64             # uniform without replacement per training image
+  pixel_seed: 2026                 # numpy.random.default_rng(2026); argsort of uniforms per image
+  random_projection_seed: 31415    # numpy.random.default_rng(31415).standard_normal((10, 3)) -> reduced QR
+  n_target_components: 3           # fixed, whatever the measured spectrum
+  diagnostic_representations: [raw, pc1, pc1-3, pc1-5, pc4-10, random3]
+
+arms:                              # fixed projection Q (10 x d) applied to the clean standardized target only
+  A: {name: Raw, projection: identity, channels: 10}
+  B: {name: PCA-3, projection: pca_first3, channels: 3}
+  C: {name: Random-3, projection: random3, channels: 3}
+  D: {name: Residual-7, projection: pca_last7, channels: 7}
+
+model:
+  image_size: 64
+  patch_size: 8                    # 8 x 8 token grid
+  in_chans: 10
+  mask_hidden: 48                  # exactly 48 hidden / 16 visible patches, shared across bands
+  encoder: {depth: 6, width: 192, heads: 3, mlp_ratio: 4}
+  decoder: {depth: 2, width: 128, heads: 4, mlp_ratio: 4}
+  qkv_bias: true
+  layernorm_eps: 1.0e-6
+  # fixed 2D sine-cosine positions, GELU, pre-LayerNorm, no class token, no dropout, no stochastic depth
+
+train:
+  seeds: [42, 43, 44]              # 42 = paired screen; 43, 44 only if the rules in `decision` trigger them
+  epochs: 100
+  batch_size: 256                  # effective batch, the same for every arm
+  microbatch_size: 256             # smaller -> gradient accumulation, effective batch unchanged
+  drop_last: true                  # 16,200 // 256 = 63 updates per epoch (the actual loader length is used)
+  lr_peak: 1.5e-4
+  warmup_epochs: 10                # linear warmup, then cosine to zero, stepped per optimizer update
+  betas: [0.9, 0.95]
+  weight_decay: 0.05               # not on biases or normalization weights
+  autocast: bf16                   # if supported; the loss is computed in FP32 outside autocast
+  flip_p: 0.5                      # independent horizontal and vertical flips, shared by input and target
+  checkpoint_epochs: [0, 10, 25, 50, 100]
+  latest_every_epochs: 5           # resumable latest state
+  untimed_warmup_steps: 20         # throwaway steps on a copy before timing (CUDA/cuBLAS start-up)
+  data_on_gpu: true                # same caching for every arm: the standardized training set lives on the GPU
+
+eval:
+  pooling: mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation
+  embed_dtype: float32             # extraction without autocast
+  probe:
+    scaler: StandardScaler fitted on the labeled training examples of that probe
+    model: LogisticRegression
+    alpha: 1.0                     # scikit-learn 1.10 deprecates C; alpha = 1/C, so this is the plan's C=1
+    solver: lbfgs
+    max_iter: 2000
+    class_weight: null
+  fewshot_shots: [10, 100]         # nested prefixes of one per-class permutation per sample seed
+  fewshot_seeds: [101, 102, 103, 104, 105]
+  primary_epoch: 100
+
+decision:
+  # Practical screening thresholds from plan Section 7, fixed before training. No significance claims.
+  # F_J = final (epoch `eval.primary_epoch`) all-label validation macro-F1 in percent; Delta = F_B - F_A.
+  # Mean of paired differences over seeds; fixed final epoch, never each arm's best epoch. Unrounded values.
+  gain_threshold_pp: 0.5
+  strong_gain_pp: 2.0
+  clear_negative_pp: -2.0
+  efficiency_target_offset_pp: 0.5   # target = A's final macro-F1 - 0.5 pp, per paired seed
+  efficiency_by_fraction: 0.5        # X must reach the target by half the final epoch
+  twofold_time_ratio: 0.5            # wall-clock claim only if t_B(first) <= 0.5 * t_A(first)
+  distinct_accuracy_margin_pp: 0.5   # B beats C by more than this on average over common seeds
+  spend_order:
+    - "1. If A final <= A untrained (epoch 0): inspect curves, preprocessing, mask order, probe convergence; fix demonstrated bugs and rerun; if still uninformative -> INCONCLUSIVE."
+    - "2. If Delta >= 0.5 pp or B has an efficiency signal: run C at seed 42. Otherwise stop after the paired screen unless a documented failure invalidates it."
+    - "3. If B qualified for C: C at 42, then paired A/B at 43 and 44 when affordable (complete pairs first), then C at 43 and 44. Compare B and C only on common seeds."
+    - "4. D only if the primary comparisons and repeats are complete and it fits the budget; separate hypothesis, cannot rescue PCA-3."
+  verdict_rules_in_order:
+    - "A or B invalid, missing, or baseline uninformative -> INCONCLUSIVE"
+    - "A/B differences change sign across seeds and no consistent speed signal -> REPLICATE"
+    - "Mean gain < 0.5 pp and no consistent speed signal -> NO-GO (loss >= 2 pp flagged as a clear negative screen)"
+    - "B shows promise but C missing -> REPLICATE"
+    - "B has a distinct speed advantage (B qualifies on every A/B seed, C fails on every matched control seed) -> GO on learning efficiency"
+    - "B has no distinct accuracy advantage over C, or its only gain is speed and C shares it -> REDIRECT"
+    - "Mean gain >= 2 pp, or >= 0.5 pp with all three paired seeds favoring B -> GO (single-seed verdicts provisional)"
+    - "Other positive result -> REPLICATE"
+  test_check:
+    - "Save the validation verdict before any test embedding is extracted."
+    - "One test pass: all completed arms + untrained baseline, final checkpoints, frozen probe settings; plus the preselected early B checkpoint and the same epoch for A and C for an efficiency claim."
+    - "Accuracy advantage reverses on test, or early B not within 0.5 pp of final A for a speed-only claim -> downgrade that positive recommendation to REPLICATE. Never upgrade or tune from test."
+
+budget:
+  gpu_hours: 5.0                   # cumulative GPU allocation for the whole pilot, failed and smoke jobs included
+  fallback_epochs: 50              # only if two 100-epoch runs + evaluation would not fit (decided before the comparison)
+  fallback_checkpoint_epochs: [0, 10, 25, 50]
+  fallback_warmup_epochs: 5
