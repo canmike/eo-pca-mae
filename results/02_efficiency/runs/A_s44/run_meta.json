@@ -1,0 +1,526 @@
+{
+  "arm": "A",
+  "seed": 44,
+  "out_chans": 10,
+  "epochs": 100,
+  "steps_per_epoch": 63,
+  "total_steps": 6300,
+  "warmup_steps": 630,
+  "trainable_params": 3296832,
+  "train_time_s": 131.85045328363776,
+  "untimed_warmup_s": 0.396933201700449,
+  "peak_allocated_gib": 3.875035285949707,
+  "images_per_s_mean": 12232.03985905556,
+  "bf16_autocast": true,
+  "microbatch_size": 256,
+  "grad_accum": 1,
+  "resumed_from_epoch": null,
+  "init_fingerprints": {
+    "body": "986cbc9f3d8527a6",
+    "head": "2b579c9d4b2f9a47"
+  },
+  "first_batch": {
+    "epoch1_batch0": "897a54fd08a5876f",
+    "epoch1_batch0_input": "f04b094427934794"
+  },
+  "checkpoint_epochs": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "complete_training": true,
+  "checkpoint_train_time_s": {
+    "0": 0.0,
+    "5": 6.05886438023299,
+    "10": 12.875296734273434,
+    "15": 19.554974772036076,
+    "20": 26.197590600699186,
+    "25": 32.98727784957737,
+    "30": 39.446359428577125,
+    "35": 45.84220404550433,
+    "40": 52.18585616070777,
+    "45": 59.243517213501036,
+    "50": 65.57448393758386,
+    "55": 72.28999050054699,
+    "60": 78.98290949966758,
+    "65": 86.1098812436685,
+    "70": 91.99700244888663,
+    "75": 98.35681624058634,
+    "80": 104.87063312064856,
+    "85": 111.94416932202876,
+    "90": 119.02560255490243,
+    "95": 125.12957426998764,
+    "100": 131.85045328363776
+  },
+  "complete": true,
+  "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/02_efficiency/A_s44",
+  "projection": "identity",
+  "Q": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "energy": 9.999999999999613,
+  "extract_seconds": 14.806984663009644,
+  "embedding_sha256": {
+    "e000_train": "c0c83b949ca4ca5dc468349b5c44404476faf3425d91f691f4c52c52fca16d68",
+    "e000_val": "5ea067bba46c1595aa03437480a3553b7d84d8553584ae771374341f327e3793",
+    "e005_train": "1821da6bcca4211f64d7102f3f5ce2be750014ca6b681abf5baaca3718c75809",
+    "e005_val": "a51d9faff7c72b395e79412e636554a53b33560a436d45c93dca6a1075eec9a4",
+    "e010_train": "befb321da7654bcafc72b811995c8a8dec0bbc271666b21adcff3a5dc979f0d6",
+    "e010_val": "12e4a335131020bcc6ba0490ccd9f9d6108e9e97feea0a40351307462364f5b9",
+    "e015_train": "f46e6f3046b53a3cc17dec09ea193e81c00411618be874f7dba9898b0f58c66d",
+    "e015_val": "1659599052f51dac964de3843f253124ca382e94efc8d398a6214e10d089b408",
+    "e020_train": "a0cd6584a0db3054abdc285adcf6cc78bcf6d0fe98cf153796d7d74769ed3bfd",
+    "e020_val": "7fc33428a6feebadeb62985823e52ca0f7ffe5ceccd1227518d06b1438b6de23",
+    "e025_train": "30b4d79f1233fa748b126213679ead71281da8f06624fc4596f9096c2623722e",
+    "e025_val": "d569497ed23b427f6cecc36995d79393d352b0f7f2e6b9c7b62a02e536102f7a",
+    "e030_train": "6d60d88afc4da6f9ab3a1ade23de4d322e2a25c8296b77add00b974e05050224",
+    "e030_val": "7e9e1e6d1906cadb38e0e621fecc55e2bcf52f60a3f28d7de7114b7a94357319",
+    "e035_train": "eec10475b0a605e49f2b841d289f42401dfdfcc81e365b49f808053f8fb3fbfb",
+    "e035_val": "fc41795002832260311486f9693f966e7dcd83d73f009e59b7a17f5bcb0b1ef2",
+    "e040_train": "a21dc5981d89d06aef0380b546de1fda0322fdc3c84553d50f31af8663edceda",
+    "e040_val": "a0ab9ac403a220a7587ba851891cfebf72a3fc5bbe4a75c61d98b0077ffa95ef",
+    "e045_train": "e955ce1cd07ce53ec25c6b2c4cc339718ea929becc6eb6018e45d7b8076015d4",
+    "e045_val": "0caced2aac179a96ec766a581ba68577fca6688ccdfaf22912b981e568e67df2",
+    "e050_train": "304b8b8bc2859bef3986064779f2944dc3514e6f5046568007489bf1a2679bdd",
+    "e050_val": "d6cff21e557558368b607335eb9bc6c1285c51f5e3159b9a7c92ac6b67831c88",
+    "e055_train": "a3b1a5d4c6045c6fb614609dbe37ca5638cf8788cd9be1d4490cd5c7f6e481b6",
+    "e055_val": "72d2735be219ffa5431679af08069042b302940649903cad28f9cc40e9d2f693",
+    "e060_train": "5ea4a9d1100bab2aa58426250c73aa95134ca0806cc91aa47dda5ba73812028f",
+    "e060_val": "1fd5d78afe79666ea38858b88fabed64caca85b13b4806764de22feff0e8fda2",
+    "e065_train": "a31c4ef47a7d3f0264de8542312620d2ac4554de53463fa7a398465c79e48399",
+    "e065_val": "3a638ccb2e9fede165a3f7af45a759cab2e7202096f41fc0d1604f84d8bf97b6",
+    "e070_train": "9e17b05bd2a19baf42bcfb47e42e50c3a106fa17a7e98fc0561933ee7ae3b40a",
+    "e070_val": "faddf95212c4bc2fc174a84df518c8dc89e959252a244b37e9e17cb88cc4208d",
+    "e075_train": "845627dcb30063f005543fb74b38f3af16132e2814f2c5ae45dfd4672b676f57",
+    "e075_val": "107c56bf12797b4e3bfaac834076ef3f97c4c7bda0c0930b16e3b6c8de94099e",
+    "e080_train": "820ad00aabec6cc93baceaef7c9f2ebc844c9a5c7cc5ced6e660d32640d934b8",
+    "e080_val": "6065d9818ae1ee32d0008d70eb99601c4fbf86aa5fafdfc51f2d997f90698ada",
+    "e085_train": "18766a8365cb8a235f478c0a849a0afbb5c84d301d966bd4e756f494b96dd915",
+    "e085_val": "ca370139ec7614c60b1ed37e6c24771ed3822edd1ce33354badd82210d2c95ea",
+    "e090_train": "7762f662a0e87dd5b68aff5a817d63715e745dcbbf6ff34b9087f5307ad1da55",
+    "e090_val": "053a900ddcf1f4e9f1c711ef3590cc97f12b2baa205dbe1834c1d11af8444b4d",
+    "e095_train": "7d6d01f872fe4a19c334f80ab5891ca31f468ef75b05564967ad68a062cd9126",
+    "e095_val": "97b72c134b51b21b05f80a17a90a66c1049f5645806f3655752ebb547798efa2",
+    "e100_train": "a30bcb61a2eaded1d2a1a3535a975dcaf6b57de23c03ce57ee94e979f41789cf",
+    "e100_val": "f02c0aaf3295041883b8a61ab36b71e8650edfef6a726c4d518da2cc43993f51"
+  },
+  "data_load_seconds": 9.13906216621399,
+  "determinism": {
+    "deterministic_algorithms": true,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "arm_order_in_job": [
+    "C",
+    "A",
+    "B"
+  ],
+  "final_loss": 0.19019158681233725,
+  "provenance": {
+    "time_utc": "2026-12-15T08:24:11Z",
+    "argv": [
+      "scripts/05_pretrain.py",
+      "--config",
+      "configs/pilot02.yaml",
+      "--seed",
+      "44",
+      "--arms",
+      "C",
+      "A",
+      "B"
+    ],
+    "git": {
+      "commit": "b35b085bb00f8b847a1cc8a57eb6f0fb63a67829",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "b35b085bb00f8b847a1cc8a57eb6f0fb63a67829"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar01c04s01",
+      "slurm_job_id": "15995157",
+      "slurm_job_name": "p02-pretrain-s44-CAB",
+      "cpus": 24,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_memory_gib": 79.3,
+      "cuda_runtime": "13.2",
+      "bf16": true
+    },
+    "config": {
+      "plan": "docs/plans/02_efficiency.md",
+      "results_dir": "results/02_efficiency",
+      "job_prefix": "p02-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "channels": 10
+        },
+        "B": {
+          "name": "PCA-3",
+          "projection": "pca_first3",
+          "channels": 3
+        },
+        "C": {
+          "name": "Random-3",
+          "projection": "random3",
+          "channels": 3
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "arm_order_by_seed": {
+          "42": [
+            "A",
+            "B",
+            "C"
+          ],
+          "43": [
+            "B",
+            "C",
+            "A"
+          ],
+          "44": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "efficiency",
+        "aulc_epochs": [
+          0,
+          50
+        ],
+        "nogo_below_pp": 0.5,
+        "go_min_pp": 1.0,
+        "b_vs_c_min_pp": 0.5,
+        "slower_flag_pp": -1.0,
+        "target_offset_pp": 0.5,
+        "gain_fraction": 0.9,
+        "efficiency_by_fraction": 0.5,
+        "twofold_time_ratio": 0.5,
+        "repro_flag_pp": 1.0,
+        "test_check": "GO or REDIRECT with mean test Delta_B <= 0 -> REPLICATE; never upgrade"
+      },
+      "budget": {
+        "gpu_hours": 1.0,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "02_efficiency",
+      "config_file": "configs/pilot02.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/02_efficiency",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/02_efficiency"
+      }
+    }
+  }
+}

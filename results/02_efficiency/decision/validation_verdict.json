@@ -1,0 +1,1078 @@
+{
+  "verdict": "NO-GO",
+  "row": 2,
+  "reason": "mean early-AULC gain of B over A -0.722 pp < 0.5 pp",
+  "evidence": {
+    "split": "val",
+    "per_seed": {
+      "42": {
+        "seed": 42,
+        "untrained": 76.60996504718577,
+        "final": {
+          "A": 81.36319175494121,
+          "B": 80.93737800304801,
+          "C": 82.01506865650839
+        },
+        "aulc": {
+          "A": 79.83684606714571,
+          "B": 79.2085948811451,
+          "C": 79.24590535299089
+        },
+        "delta_aulc_vs_A": {
+          "B": -0.628251186000611,
+          "C": -0.5909407141548257
+        },
+        "B_minus_C_aulc": -0.03731047184578529,
+        "targets": {
+          "pilot01_target": {
+            "target": 80.86319175494121,
+            "A": {
+              "first_epoch": 40,
+              "time_s": 52.81423876155168
+            },
+            "B": {
+              "first_epoch": 35,
+              "time_s": 44.65181129425764,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.8454502486697543,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": 45,
+              "time_s": 59.867237854748964,
+              "qualifies": false,
+              "time_ratio_vs_A": 1.1335435151312228,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 80.88786908416567,
+            "A": {
+              "first_epoch": 40,
+              "time_s": 52.81423876155168
+            },
+            "B": {
+              "first_epoch": 35,
+              "time_s": 44.65181129425764,
+              "qualifies": true,
+              "time_ratio_vs_A": 0.8454502486697543,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": 45,
+              "time_s": 59.867237854748964,
+              "qualifies": false,
+              "time_ratio_vs_A": 1.1335435151312228,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 72.09828800155208,
+            "B": 71.14586494787164,
+            "C": 71.5242507499816
+          },
+          "final": {
+            "A": 72.58825077989371,
+            "B": 74.16413856685104,
+            "C": 74.11611534480662
+          },
+          "delta_aulc_B_vs_A": -0.9524230536804339,
+          "delta_final_B_vs_A": 1.575887786957324,
+          "B_minus_C_final": 0.04802322204442078
+        }
+      },
+      "43": {
+        "seed": 43,
+        "untrained": 76.84967413923094,
+        "final": {
+          "A": 82.08078980348262,
+          "B": 82.34659735044319,
+          "C": 81.88027627133796
+        },
+        "aulc": {
+          "A": 80.04766356006549,
+          "B": 79.4093295000497,
+          "C": 80.38872414286126
+        },
+        "delta_aulc_vs_A": {
+          "B": -0.6383340600157936,
+          "C": 0.34106058279577667
+        },
+        "B_minus_C_aulc": -0.9793946428115703,
+        "targets": {
+          "pilot01_target": {
+            "target": 81.58078980348262,
+            "A": {
+              "first_epoch": 40,
+              "time_s": 56.242586333304644
+            },
+            "B": {
+              "first_epoch": 70,
+              "time_s": 91.40693534817547,
+              "qualifies": false,
+              "time_ratio_vs_A": 1.6252263863983774,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": 40,
+              "time_s": 54.62601480819285,
+              "qualifies": false,
+              "time_ratio_vs_A": 0.971257162401251,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 81.55767823705744,
+            "A": {
+              "first_epoch": 40,
+              "time_s": 56.242586333304644
+            },
+            "B": {
+              "first_epoch": 70,
+              "time_s": 91.40693534817547,
+              "qualifies": false,
+              "time_ratio_vs_A": 1.6252263863983774,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": 40,
+              "time_s": 54.62601480819285,
+              "qualifies": false,
+              "time_ratio_vs_A": 0.971257162401251,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 71.73698855267483,
+            "B": 72.07439428052707,
+            "C": 72.32460071601595
+          },
+          "final": {
+            "A": 74.36308657899286,
+            "B": 73.28223013109985,
+            "C": 74.29796571767098
+          },
+          "delta_aulc_B_vs_A": 0.3374057278522429,
+          "delta_final_B_vs_A": -1.0808564478930123,
+          "B_minus_C_final": -1.0157355865711253
+        }
+      },
+      "44": {
+        "seed": 44,
+        "untrained": 78.12521616416464,
+        "final": {
+          "A": 82.49268303748842,
+          "B": 80.35793052749905,
+          "C": 81.41371756095621
+        },
+        "aulc": {
+          "A": 80.43586442886344,
+          "B": 79.53756996154861,
+          "C": 79.5557120835021
+        },
+        "delta_aulc_vs_A": {
+          "B": -0.8982944673148268,
+          "C": -0.8801523453613385
+        },
+        "B_minus_C_aulc": -0.0181421219534883,
+        "targets": {
+          "pilot01_target": {
+            "target": 81.99268303748842,
+            "A": {
+              "first_epoch": 45,
+              "time_s": 59.243517213501036
+            },
+            "B": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          },
+          "gain90_target": {
+            "target": 82.05593635015605,
+            "A": {
+              "first_epoch": 45,
+              "time_s": 59.243517213501036
+            },
+            "B": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            },
+            "C": {
+              "first_epoch": null,
+              "time_s": null,
+              "qualifies": false,
+              "time_ratio_vs_A": null,
+              "twofold_wallclock": false
+            }
+          }
+        },
+        "shot100": {
+          "aulc": {
+            "A": 72.28494509345299,
+            "B": 72.58850210850197,
+            "C": 71.47971435642089
+          },
+          "final": {
+            "A": 74.29985909186298,
+            "B": 73.32730017316887,
+            "C": 73.23654680698198
+          },
+          "delta_aulc_B_vs_A": 0.30355701504898036,
+          "delta_final_B_vs_A": -0.9725589186941193,
+          "B_minus_C_final": 0.09075336618688823
+        }
+      }
+    },
+    "delta_aulc_B": {
+      "42": -0.628251186000611,
+      "43": -0.6383340600157936,
+      "44": -0.8982944673148268
+    },
+    "delta_aulc_C": {
+      "42": -0.5909407141548257,
+      "43": 0.34106058279577667,
+      "44": -0.8801523453613385
+    },
+    "B_minus_C": {
+      "42": -0.03731047184578529,
+      "43": -0.9793946428115703,
+      "44": -0.0181421219534883
+    },
+    "mean_delta_aulc_B": -0.7216265711104105,
+    "mean_delta_aulc_C": -0.3766774922401292,
+    "mean_B_minus_C": -0.3449490788702813
+  },
+  "b_learns_slower": false,
+  "pairing": {
+    "all_paired": true,
+    "by_seed": {
+      "42": {
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "body_identical": true,
+        "B_C_heads_identical": true,
+        "first_batches_identical_all_epochs": true,
+        "first_input_tensor_identical": true
+      },
+      "43": {
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "body_identical": true,
+        "B_C_heads_identical": true,
+        "first_batches_identical_all_epochs": true,
+        "first_input_tensor_identical": true
+      },
+      "44": {
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "body_identical": true,
+        "B_C_heads_identical": true,
+        "first_batches_identical_all_epochs": true,
+        "first_input_tensor_identical": true
+      }
+    }
+  },
+  "locked": true,
+  "frozen_runs": [
+    "A_s42",
+    "A_s43",
+    "A_s44",
+    "B_s42",
+    "B_s43",
+    "B_s44",
+    "C_s42",
+    "C_s43",
+    "C_s44"
+  ],
+  "decision_rules_sha256": "1165dcf3ee709a20199397b9ee2bc680fd6c8f05444a9c880c58110a5bc12908",
+  "test_plan": {
+    "epochs_by_run": {
+      "A_s42": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "A_s43": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "A_s44": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "B_s42": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "B_s43": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "B_s44": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "C_s42": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "C_s43": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ],
+      "C_s44": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100
+      ]
+    }
+  },
+  "reproducibility_vs_pilot01": {
+    "rows": [
+      {
+        "arm": "A",
+        "epoch": 0,
+        "budget": "full",
+        "pilot01": 76.60996504718577,
+        "pilot02": 76.60996504718577,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 0,
+        "budget": "10",
+        "pilot01": 56.76397509552744,
+        "pilot02": 56.76397509552744,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 0,
+        "budget": "100",
+        "pilot01": 68.29723752747934,
+        "pilot02": 68.29723752747934,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 10,
+        "budget": "full",
+        "pilot01": 79.41790301782409,
+        "pilot02": 79.41790301782409,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 10,
+        "budget": "10",
+        "pilot01": 60.28026167191192,
+        "pilot02": 60.28026167191192,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 10,
+        "budget": "100",
+        "pilot01": 72.30412016477902,
+        "pilot02": 72.30412016477902,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 25,
+        "budget": "full",
+        "pilot01": 79.60602353022986,
+        "pilot02": 79.60602353022986,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 25,
+        "budget": "10",
+        "pilot01": 61.968434061107374,
+        "pilot02": 61.968434061107374,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 25,
+        "budget": "100",
+        "pilot01": 72.82658703663944,
+        "pilot02": 72.82658703663944,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 50,
+        "budget": "full",
+        "pilot01": 81.58128135833813,
+        "pilot02": 81.58128135833813,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 50,
+        "budget": "10",
+        "pilot01": 62.86272484025435,
+        "pilot02": 62.86272484025435,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 50,
+        "budget": "100",
+        "pilot01": 72.0250893555862,
+        "pilot02": 72.0250893555862,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 100,
+        "budget": "full",
+        "pilot01": 81.36319175494121,
+        "pilot02": 81.36319175494121,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 100,
+        "budget": "10",
+        "pilot01": 62.88640766196848,
+        "pilot02": 62.88640766196848,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "A",
+        "epoch": 100,
+        "budget": "100",
+        "pilot01": 72.58825077989373,
+        "pilot02": 72.58825077989373,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 0,
+        "budget": "full",
+        "pilot01": 76.60996504718577,
+        "pilot02": 76.60996504718577,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 0,
+        "budget": "10",
+        "pilot01": 56.76397509552744,
+        "pilot02": 56.76397509552744,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 0,
+        "budget": "100",
+        "pilot01": 68.29723752747934,
+        "pilot02": 68.29723752747934,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 10,
+        "budget": "full",
+        "pilot01": 76.71648314249603,
+        "pilot02": 76.71648314249603,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 10,
+        "budget": "10",
+        "pilot01": 59.8446788055636,
+        "pilot02": 59.8446788055636,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 10,
+        "budget": "100",
+        "pilot01": 70.18095790647051,
+        "pilot02": 70.18095790647051,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 25,
+        "budget": "full",
+        "pilot01": 79.67875203024329,
+        "pilot02": 79.67875203024329,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 25,
+        "budget": "10",
+        "pilot01": 60.51648976286772,
+        "pilot02": 60.51648976286772,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 25,
+        "budget": "100",
+        "pilot01": 70.93985583733787,
+        "pilot02": 70.93985583733787,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 50,
+        "budget": "full",
+        "pilot01": 81.03429316407771,
+        "pilot02": 81.03429316407771,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 50,
+        "budget": "10",
+        "pilot01": 63.595561941584755,
+        "pilot02": 63.595561941584755,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 50,
+        "budget": "100",
+        "pilot01": 73.58362124214675,
+        "pilot02": 73.58362124214675,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 100,
+        "budget": "full",
+        "pilot01": 80.93737800304801,
+        "pilot02": 80.93737800304801,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 100,
+        "budget": "10",
+        "pilot01": 64.45912606364746,
+        "pilot02": 64.45912606364746,
+        "diff_pp": 0.0
+      },
+      {
+        "arm": "B",
+        "epoch": 100,
+        "budget": "100",
+        "pilot01": 74.16413856685102,
+        "pilot02": 74.16413856685102,
+        "diff_pp": 0.0
+      }
+    ],
+    "epoch0_identical": true,
+    "max_abs_full_diff_pp": 0.0,
+    "flagged": [],
+    "flag_threshold_pp": 1.0,
+    "note": "pilot 02 runs with deterministic algorithms; pilot 01 did not"
+  },
+  "pilot01_rules_on_three_seeds": {
+    "verdict": "REPLICATE",
+    "rule": 2,
+    "reason": "A/B differences change sign across seeds and no consistent speed signal",
+    "provisional": false,
+    "evidence": {
+      "paired_seeds": [
+        42,
+        43,
+        44
+      ],
+      "control_seeds": [
+        42,
+        43,
+        44
+      ],
+      "split": "val",
+      "final_epoch": 100,
+      "delta_pp_by_seed": {
+        "42": -0.4258137518932017,
+        "43": 0.2658075469605734,
+        "44": -2.1347525099893687
+      },
+      "mean_delta_pp": -0.7649195716406657,
+      "untrained_A_by_seed": {
+        "42": 76.60996504718577,
+        "43": 76.84967413923094,
+        "44": 78.12521616416464
+      },
+      "efficiency_B": {
+        "42": {
+          "arm": "B",
+          "seed": 42,
+          "target": 80.86319175494121,
+          "first_epoch_A": 50,
+          "first_epoch_X": 50,
+          "time_to_target_A_s": 65.49092020560056,
+          "time_to_target_X_s": 64.64145852252841,
+          "time_ratio_X_over_A": 0.9870293213104142,
+          "final_X": 80.93737800304801,
+          "final_A": 81.36319175494121,
+          "qualifies": false,
+          "twofold_wallclock": false
+        },
+        "43": {
+          "arm": "B",
+          "seed": 43,
+          "target": 81.58078980348262,
+          "first_epoch_A": 50,
+          "first_epoch_X": 100,
+          "time_to_target_A_s": 70.88082380965352,
+          "time_to_target_X_s": 130.5620684325695,
+          "time_ratio_X_over_A": 1.841994229400982,
+          "final_X": 82.34659735044319,
+          "final_A": 82.08078980348262,
+          "qualifies": false,
+          "twofold_wallclock": false
+        },
+        "44": {
+          "arm": "B",
+          "seed": 44,
+          "target": 81.99268303748842,
+          "first_epoch_A": 50,
+          "first_epoch_X": null,
+          "time_to_target_A_s": 65.57448393758386,
+          "time_to_target_X_s": null,
+          "time_ratio_X_over_A": null,
+          "final_X": 80.35793052749905,
+          "final_A": 82.49268303748842,
+          "qualifies": false,
+          "twofold_wallclock": false
+        }
+      },
+      "efficiency_C": {
+        "42": {
+          "arm": "C",
+          "seed": 42,
+          "target": 80.86319175494121,
+          "first_epoch_A": 50,
+          "first_epoch_X": 100,
+          "time_to_target_A_s": 65.49092020560056,
+          "time_to_target_X_s": 134.9084886452183,
+          "time_ratio_X_over_A": 2.0599571394277247,
+          "final_X": 82.01506865650839,
+          "final_A": 81.36319175494121,
+          "qualifies": false,
+          "twofold_wallclock": false
+        },
+        "43": {
+          "arm": "C",
+          "seed": 43,
+          "target": 81.58078980348262,
+          "first_epoch_A": 50,
+          "first_epoch_X": 50,
+          "time_to_target_A_s": 70.88082380965352,
+          "time_to_target_X_s": 67.85462148673832,
+          "time_ratio_X_over_A": 0.9573057681857382,
+          "final_X": 81.88027627133796,
+          "final_A": 82.08078980348262,
+          "qualifies": false,
+          "twofold_wallclock": false
+        },
+        "44": {
+          "arm": "C",
+          "seed": 44,
+          "target": 81.99268303748842,
+          "first_epoch_A": 50,
+          "first_epoch_X": null,
+          "time_to_target_A_s": 65.57448393758386,
+          "time_to_target_X_s": null,
+          "time_ratio_X_over_A": null,
+          "final_X": 81.41371756095621,
+          "final_A": 82.49268303748842,
+          "qualifies": false,
+          "twofold_wallclock": false
+        }
+      },
+      "consistent_speed_signal_B": false,
+      "B_minus_C_pp_by_seed": {
+        "42": -1.0776906534603796,
+        "43": 0.4663210791052279,
+        "44": -1.0557870334571646
+      },
+      "mean_B_minus_C_pp": -0.5557188692707721
+    }
+  },
+  "provenance": {
+    "time_utc": "2026-12-15T08:30:49Z",
+    "argv": [
+      "scripts/11_decide_efficiency.py",
+      "verdict"
+    ],
+    "git": {
+      "commit": "1fee188a4c9ceb09ae6012f276c07541db21f520",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "git"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "dlr-login2",
+      "slurm_job_id": null,
+      "slurm_job_name": null,
+      "cpus": 160
+    },
+    "config": {
+      "plan": "docs/plans/02_efficiency.md",
+      "results_dir": "results/02_efficiency",
+      "job_prefix": "p02-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "channels": 10
+        },
+        "B": {
+          "name": "PCA-3",
+          "projection": "pca_first3",
+          "channels": 3
+        },
+        "C": {
+          "name": "Random-3",
+          "projection": "random3",
+          "channels": 3
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "arm_order_by_seed": {
+          "42": [
+            "A",
+            "B",
+            "C"
+          ],
+          "43": [
+            "B",
+            "C",
+            "A"
+          ],
+          "44": [
+            "C",
+            "A",
+            "B"
+          ]
+        },
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "efficiency",
+        "aulc_epochs": [
+          0,
+          50
+        ],
+        "nogo_below_pp": 0.5,
+        "go_min_pp": 1.0,
+        "b_vs_c_min_pp": 0.5,
+        "slower_flag_pp": -1.0,
+        "target_offset_pp": 0.5,
+        "gain_fraction": 0.9,
+        "efficiency_by_fraction": 0.5,
+        "twofold_time_ratio": 0.5,
+        "repro_flag_pp": 1.0,
+        "test_check": "GO or REDIRECT with mean test Delta_B <= 0 -> REPLICATE; never upgrade"
+      },
+      "budget": {
+        "gpu_hours": 1.0,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "02_efficiency",
+      "config_file": "configs/pilot02.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/02_efficiency",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/02_efficiency"
+      }
+    }
+  }
+}
