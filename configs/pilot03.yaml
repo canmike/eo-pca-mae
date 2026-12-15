@@ -1,0 +1,52 @@
+# Pilot 03 (docs/plans/03_fixed_pc_targets.md): remove fixed spectral PCs from the ten-band MAE target.
+# Inherits pilot 02 (and through it every pilot-01 setting) and overrides only what the plan changes.
+# Written by a Claude agent (Claude Code), 2026-12-15.
+base: configs/pilot02.yaml
+plan: docs/plans/03_fixed_pc_targets.md
+results_dir: results/03_fixed_pc_targets
+reference_results_dir: results/01_pilot     # inputs (caches, pixel sample, spectral fit) must hash to these
+pilot02_results_dir: results/02_efficiency  # historical A scores (reproducibility check only)
+job_prefix: p03-
+runs_subdir: 03_fixed_pc_targets            # <data_root>/runs/03_fixed_pc_targets/<arm>_s<seed>
+
+# Fixed target matrices. A keeps the legacy raw path (identity projection). D* use P = U diag(m) U^T with the
+# one-based PCs below removed; every arm predicts and is supervised on all ten bands (head width 640).
+# expected_energy_pct: plan Section 3 (rounded); recomputed from results/01_pilot/spectral/spectral_fit.json.
+arms:
+  _replace: true
+  A:  {name: Raw,           projection: identity,  removed_pcs: [],              channels: 10, expected_energy_pct: 100.000}
+  D1: {name: "-PC1",        projection: pc_remove, removed_pcs: [1],             channels: 10, expected_energy_pct: 37.543}
+  D2: {name: "-PC1-2",      projection: pc_remove, removed_pcs: [1, 2],          channels: 10, expected_energy_pct: 7.508}
+  D3: {name: "-PC1-3",      projection: pc_remove, removed_pcs: [1, 2, 3],       channels: 10, expected_energy_pct: 2.145}
+  D4: {name: "-PC1-4",      projection: pc_remove, removed_pcs: [1, 2, 3, 4],    channels: 10, expected_energy_pct: 1.237}
+  D5: {name: "-PC1-3,9-10", projection: pc_remove, removed_pcs: [1, 2, 3, 9, 10], channels: 10, expected_energy_pct: 2.080}
+
+train:
+  seeds: [42, 43, 44]
+  checkpoint_epochs: [0, 10, 25, 50, 100]
+  arm_order_by_seed: null
+  # Job groups in priority order (plan Section 8.3); within a job, seed-major, arm order rotated by seed.
+  job_groups: [[A, D2], [D1, D3], [D4, D5]]
+  deterministic: true
+
+decision:
+  _replace: true
+  kind: fixed_pc
+  primary_arm: D2
+  baseline_arm: A
+  epoch: 100
+  go_mean_pp: 1.0                 # mean >= 1.0 and all three paired gains > 0 -> GO
+  replicate_mean_pp: 0.5          # else mean >= 0.5 ...
+  replicate_seed_pp: 1.0          # ... or >= 2 seeds gaining >= 1.0 -> REPLICATE; else NO-GO
+  candidate_mean_pp: 1.0          # exploratory arm: mean >= 1.0 over A and wins on all three seeds
+  test_min_mean_pp: 0.5           # validation GO -> REPLICATE if mean test gain < 0.5 ...
+  test_min_seeds_positive: 2      # ... or fewer than two test seeds favor D2
+  repro_flag_pp: 0.5              # flag |fresh A - pilot-02 A| above this at epoch 100 (validation)
+  pilot02_A_val_f1: {42: 81.36, 43: 82.08, 44: 82.49}   # pilot 02 memo (rounded), for the drift check
+
+diagnostic:
+  mask_seed: 303                  # torch.Generator().manual_seed(303); torch.rand(N_val, 64) -> argsort[:, :48]
+  epoch: 100
+
+budget:
+  gpu_hours: 1.5
