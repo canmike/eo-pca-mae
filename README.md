@@ -2,8 +2,6 @@
 
 Spectral PCA reconstruction targets for masked autoencoder (MAE) pretraining on Sentinel-2 imagery.
 
-Written by a Claude agent (Claude Code), 2026-12-15.
-
 ## Result: PCA reconstruction did not beat the raw-band baseline
 
 The question: an MAE sees all ten Sentinel-2 bands. Does it learn a better frozen encoder, or learn it faster, if
@@ -123,3 +121,6 @@ docs/                    SETUP.md, plans/, results/ (decision memos)
 
 Data, checkpoints and embeddings live outside the repo, in `$SCRATCH_DLR/eo-pca-mae-data` (see
 `configs/data.yaml`), and are rebuilt by the scripts.
+
+Written by a Claude agent (Claude Code), 2026-12-15.
+
