@@ -64,7 +64,10 @@ def main() -> int:
         allowed_epochs = {r: set(e) for r, e in v["test_plan"]["epochs_by_run"].items()}
         locked_runs = set(allowed_epochs)
     ev = load_split(cache, args.split)
-    fs = pd.read_csv(results_path(cfg, "data", "fewshot.csv"))
+    # Few-shot manifest: the reference pilot's (identical label draws across pilots), else this pilot's own.
+    ref = cfg.get("reference_results_dir")
+    fs = pd.read_csv((cfg["paths"]["results"].parent.parent / ref / "data" / "fewshot.csv") if ref
+                     else results_path(cfg, "data", "fewshot.csv"))
     tasks, times = [], {}
     runs_root = cfg["paths"]["results"] / "runs"
     for meta_path in sorted(runs_root.glob("*/run_meta.json")):
