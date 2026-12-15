@@ -73,8 +73,11 @@ def make_batch(x_train: torch.Tensor, ids: torch.Tensor, flips: torch.Tensor, p:
 
 def train_run(cfg: dict, arm: str, seed: int, x_train: torch.Tensor, Q: np.ndarray, cov: np.ndarray,
               run_dir: str | Path, device: torch.device, epochs: int | None = None,
-              log: Callable[[str], None] = print, resume: bool = True) -> dict:
-    """Train (or resume) one arm; returns a summary. `x_train` is the standardized training set on `device`."""
+              log: Callable[[str], None] = print, resume: bool = True, stop_after: int | None = None) -> dict:
+    """Train (or resume) one arm; returns a summary. `x_train` is the standardized training set on `device`.
+
+    `stop_after` ends this call after that epoch (latest state saved), e.g. for time-limited jobs; calling again
+    resumes. The schedule always refers to the full `epochs`."""
     tc, mc = cfg["train"], cfg["model"]
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -203,8 +206,11 @@ def train_run(cfg: dict, arm: str, seed: int, x_train: torch.Tensor, Q: np.ndarr
                 f"{steps_per_epoch * bs / dt:,.0f} img/s train time {train_time:.1f}s")
         if epoch in ckpt_epochs:
             save_ckpt(epoch)
-        if epoch % int(tc["latest_every_epochs"]) == 0 or epoch in ckpt_epochs or epoch == epochs:
+        if epoch % int(tc["latest_every_epochs"]) == 0 or epoch in ckpt_epochs or epoch == epochs \
+                or epoch == stop_after:
             save_latest(epoch)
+        if stop_after is not None and epoch >= stop_after:
+            break
 
     peak = torch.cuda.max_memory_allocated(device) / 2**30 if is_cuda else float("nan")
     return {"arm": arm, "seed": seed, "out_chans": d, "epochs": epochs, "steps_per_epoch": steps_per_epoch,
@@ -214,8 +220,10 @@ def train_run(cfg: dict, arm: str, seed: int, x_train: torch.Tensor, Q: np.ndarr
             "bf16_autocast": use_bf16, "microbatch_size": mbs, "grad_accum": n_acc,
             "resumed_from_epoch": resumed_from, "init_fingerprints": init_fp, "first_batch": first_batch,
             "checkpoint_epochs": ckpt_epochs, "history": history,
+            "complete_training": bool(history) and history[-1]["epoch"] == epochs,
             "checkpoint_train_time_s": {e: (0.0 if e == 0 else next(h["train_time_s"] for h in history
-                                                                   if h["epoch"] == e)) for e in ckpt_epochs}}
+                                                                   if h["epoch"] == e))
+                                        for e in ckpt_epochs if e == 0 or any(h["epoch"] == e for h in history)}}
 
 
 def write_history_csv(history: list[dict], path: str | Path) -> None:
