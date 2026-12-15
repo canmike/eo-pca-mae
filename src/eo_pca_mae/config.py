@@ -25,9 +25,42 @@ DATA_CONFIG = REPO_ROOT / "configs" / "data.yaml"
 PACKAGES = ["torch", "numpy", "scikit-learn", "torchgeo", "timm", "rasterio", "pandas", "pyyaml", "matplotlib"]
 
 
+def _merge(base: dict, over: dict) -> dict:
+    """Deep merge; a value of null deletes the key, a mapping with `_replace: true` replaces instead of merging."""
+    out = dict(base)
+    for k, v in over.items():
+        if v is None:
+            out.pop(k, None)
+        elif isinstance(v, dict) and v.get("_replace"):
+            out[k] = {kk: vv for kk, vv in v.items() if kk != "_replace"}
+        elif isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def _read(path: Path) -> dict[str, Any]:
+    """YAML config; a top-level `base:` (repo-relative path) is loaded first and deep-merged under it."""
+    cfg = yaml.safe_load(path.read_text())
+    if "base" in cfg:
+        base = _read(REPO_ROOT / cfg["base"])
+        cfg = _merge(base, {k: v for k, v in cfg.items() if k != "base"})
+    return cfg
+
+
+def add_config_arg(ap) -> None:
+    ap.add_argument("--config", default=str(PILOT_CONFIG.relative_to(REPO_ROOT)),
+                    help="pilot config (default configs/pilot.yaml = pilot 01; configs/pilot02.yaml = pilot 02)")
+
+
 def load_config(path: str | Path = PILOT_CONFIG, data_root: str | Path | None = None) -> dict[str, Any]:
     """Pilot settings plus resolved paths (`cfg["paths"]`). `data_root` overrides configs/data.yaml."""
-    cfg = yaml.safe_load(Path(path).read_text())
+    path = Path(path)
+    if not path.is_absolute():
+        path = REPO_ROOT / path
+    cfg = _read(path)
+    cfg["config_file"] = str(path.relative_to(REPO_ROOT))
     raw = yaml.safe_load(DATA_CONFIG.read_text())
     root = Path(os.path.expandvars(str(data_root or raw["data_root"])))
     if "$" in str(root):
@@ -37,7 +70,7 @@ def load_config(path: str | Path = PILOT_CONFIG, data_root: str | Path | None = 
         "data_root": root,
         "eurosat_root": root / "eurosat",
         "cache_dir": root / "cache",
-        "runs_dir": root / "runs",
+        "runs_dir": root / "runs" / cfg["runs_subdir"] if cfg.get("runs_subdir") else root / "runs",
         "results": results,
     }
     return cfg

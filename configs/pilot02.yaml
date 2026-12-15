@@ -1,0 +1,37 @@
+# Pilot 02 (docs/plans/02_efficiency.md): learning speed of PCA-3 vs raw targets, dense curves, three seeds.
+# Inherits every setting of configs/pilot.yaml (pilot 01) and overrides only what the plan changes.
+# Written by a Claude agent (Claude Code), 2026-12-15.
+base: configs/pilot.yaml
+plan: docs/plans/02_efficiency.md
+results_dir: results/02_efficiency
+reference_results_dir: results/01_pilot     # inputs (caches, spectral fit) must hash to these values
+job_prefix: p02-
+runs_subdir: 02_efficiency                  # <data_root>/runs/02_efficiency/<arm>_s<seed>
+
+arms:                                       # D is not part of pilot 02 (an explicit null removes it)
+  D: null
+
+train:
+  seeds: [42, 43, 44]
+  checkpoint_epochs: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100]
+  arm_order_by_seed: {42: [A, B, C], 43: [B, C, A], 44: [C, A, B]}
+  deterministic: true                       # torch.use_deterministic_algorithms(True), CUBLAS_WORKSPACE_CONFIG
+  deterministic_max_slowdown: 0.30          # switch off for every arm if throughput falls by more than this
+
+decision:
+  _replace: true                            # pilot-01 rules do not apply here
+  kind: efficiency
+  aulc_epochs: [0, 50]                      # primary: trapezoid mean of val all-label macro-F1 over epochs 0-50
+  nogo_below_pp: 0.5                        # mean Delta_B < 0.5 -> NO-GO
+  go_min_pp: 1.0                            # mean Delta_B >= 1.0 with all seeds > 0 ...
+  b_vs_c_min_pp: 0.5                        # ... and mean (AULC_B - AULC_C) >= 0.5 -> GO, else REDIRECT
+  slower_flag_pp: -1.0                      # mean Delta_B <= -1.0 with all seeds < 0 -> "B learns slower"
+  target_offset_pp: 0.5                     # secondary: pilot-01 target A(100) - 0.5
+  gain_fraction: 0.9                        # secondary: U + 0.9 (A(100) - U)
+  efficiency_by_fraction: 0.5
+  twofold_time_ratio: 0.5
+  repro_flag_pp: 1.0                        # flag pilot-01 vs pilot-02 seed-42 gaps above this
+  test_check: "GO or REDIRECT with mean test Delta_B <= 0 -> REPLICATE; never upgrade"
+
+budget:
+  gpu_hours: 1.0

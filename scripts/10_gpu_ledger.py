@@ -18,7 +18,7 @@ import sys
 
 import pandas as pd
 
-from eo_pca_mae.config import REPO_ROOT, load_config, results_path, write_json
+from eo_pca_mae.config import REPO_ROOT, add_config_arg, load_config, results_path, write_json
 
 START = "2026-12-15"
 
@@ -33,7 +33,7 @@ def ledger(cfg: dict) -> pd.DataFrame:
         if len(f) < 9:
             continue
         jid, name, part, state, start, end, el, tres, nodes = f[:9]
-        if not (name.startswith(cfg["job_prefix"]) or name == "env-check"):
+        if not (name.startswith(cfg["job_prefix"]) or (name == "env-check" and cfg["job_prefix"] == "p01-")):
             continue
         m = re.search(r"gres/gpu=(\d+)", tres)
         ngpu = int(m.group(1)) if m else 0
@@ -55,8 +55,9 @@ def ledger(cfg: dict) -> pd.DataFrame:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quiet", action="store_true")
+    add_config_arg(ap)
     args = ap.parse_args()
-    cfg = load_config()
+    cfg = load_config(args.config)
     df = ledger(cfg)
     df.to_csv(results_path(cfg, "gpu_ledger.csv"), index=False)
     total = float(df["gpu_hours"].sum())

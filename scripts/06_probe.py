@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from eo_pca_mae.config import load_config, provenance, read_json, results_path, write_json
+from eo_pca_mae.config import add_config_arg, load_config, provenance, read_json, results_path, write_json
 from eo_pca_mae.data import load_split
 from eo_pca_mae.probe import fit_probe
 
@@ -47,9 +47,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--split", choices=["val", "test"], required=True)
     ap.add_argument("--jobs", type=int, default=len(os.sched_getaffinity(0)))
+    add_config_arg(ap)
     args = ap.parse_args()
     t0 = time.time()
-    cfg = load_config()
+    cfg = load_config(args.config)
     classes = cfg["data"]["classes"]
     cache = cfg["paths"]["cache_dir"]
     tr = load_split(cache, "train")

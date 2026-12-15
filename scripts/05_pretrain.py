@@ -22,10 +22,10 @@ import time
 import numpy as np
 import torch
 
-from eo_pca_mae.config import load_config, provenance, read_json, results_path, sha256_array, write_json
+from eo_pca_mae.config import add_config_arg, load_config, provenance, read_json, results_path, sha256_array, write_json
 from eo_pca_mae.data import load_split, standardize_chunked
 from eo_pca_mae.spectral import projection
-from eo_pca_mae.train import ckpt_path, extract_embeddings, load_model, run_name, train_run, write_history_csv
+from eo_pca_mae.train import configure_determinism, ckpt_path, extract_embeddings, load_model, run_name, train_run, write_history_csv
 
 
 def main() -> int:
@@ -33,12 +33,14 @@ def main() -> int:
     ap.add_argument("--seed", type=int, nargs="+", required=True)
     ap.add_argument("--arms", nargs="+", required=True, choices=["A", "B", "C", "D"])
     ap.add_argument("--epochs", type=int, default=None, help="default: train.epochs in configs/pilot.yaml")
+    add_config_arg(ap)
     args = ap.parse_args()
     t_job = time.time()
-    cfg = load_config()
+    cfg = load_config(args.config)
     if not set(args.seed) <= set(cfg["train"]["seeds"]):
         raise SystemExit(f"seeds {args.seed} must be among the configured pretraining seeds {cfg['train']['seeds']}")
     epochs = args.epochs or cfg["train"]["epochs"]
+    determinism = configure_determinism(cfg)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if dev.type != "cuda":
         raise SystemExit("no CUDA device")
@@ -90,7 +92,8 @@ def main() -> int:
         meta = {k: v for k, v in summary.items() if k != "history"}
         meta.update(complete=True, run_dir=str(run_dir), projection=cfg["arms"][arm]["projection"],
                     Q=Q, energy=float(np.trace(Q.T @ sp["cov"] @ Q)), extract_seconds=extract_s,
-                    embedding_sha256=emb_hash, data_load_seconds=load_s,
+                    embedding_sha256=emb_hash, data_load_seconds=load_s, determinism=determinism,
+                    arm_order_in_job=[a for s_, a in [(s, a) for s in args.seed for a in args.arms] if s_ == seed],
                     final_loss=summary["history"][-1]["loss"] if summary["history"] else None,
                     provenance=provenance(cfg))
         write_json(meta_path, meta)

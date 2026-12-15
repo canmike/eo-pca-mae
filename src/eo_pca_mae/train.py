@@ -16,6 +16,7 @@ from __future__ import annotations
 import copy
 import csv
 import math
+import os
 import time
 from pathlib import Path
 from typing import Callable
@@ -25,6 +26,17 @@ import torch
 
 from .model import MAE, build_mae, init_weights, masked_loss, param_groups, patchify, body_state
 from .randomness import batch_fingerprint, epoch_plan, state_fingerprint, stream_seed, tensor_fingerprint
+
+
+def configure_determinism(cfg: dict) -> dict:
+    """Pilot 02: deterministic CUDA kernels (call before any CUDA/cuBLAS work). Returns what was set."""
+    on = bool(cfg["train"].get("deterministic", False))
+    if on:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        torch.use_deterministic_algorithms(True)
+        torch.backends.cudnn.benchmark = False
+    return {"deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+            "CUBLAS_WORKSPACE_CONFIG": os.environ.get("CUBLAS_WORKSPACE_CONFIG")}
 
 
 def run_name(arm: str, seed: int) -> str:

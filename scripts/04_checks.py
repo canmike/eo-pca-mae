@@ -17,23 +17,32 @@ Written by a Claude agent (Claude Code), 2026-12-15.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 import time
 
 import numpy as np
 import torch
 
-from eo_pca_mae.config import load_config, provenance, results_path, write_json
+from eo_pca_mae.config import add_config_arg, load_config, provenance, results_path, write_json
 from eo_pca_mae.data import load_split, standardize_chunked
 from eo_pca_mae.model import body_state, masked_loss, param_groups, patchify, unpatchify
 from eo_pca_mae.randomness import batch_fingerprint, epoch_plan, state_fingerprint, tensor_fingerprint
 from eo_pca_mae.spectral import projection
-from eo_pca_mae.train import extract_embeddings, lr_at, make_batch, make_model
+import copy
+import shutil
+
+from eo_pca_mae.config import read_json, sha256_array
+from eo_pca_mae.train import configure_determinism, extract_embeddings, lr_at, make_batch, make_model, train_run
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_config_arg(ap)
+    args = ap.parse_args()
     t_job = time.time()
-    cfg = load_config()
+    cfg = load_config(args.config)
+    determinism = configure_determinism(cfg)
     dev = torch.device("cuda")
     tc, mc = cfg["train"], cfg["model"]
     p, L, bs = mc["patch_size"], 64, tc["batch_size"]
@@ -56,6 +65,23 @@ def main() -> int:
         ok &= bool(passed)
         checks[name] = {"passed": bool(passed), **info}
         print(f"[{'PASS' if passed else 'FAIL'}] {name} {info if info else ''}", flush=True)
+
+    # 0. Pilot 02+: inputs must be the reference pilot's inputs (no refit, no re-sampling).
+    if cfg.get("reference_results_dir"):
+        ref = cfg["paths"]["results"].parent.parent / cfg["reference_results_dir"]
+        integ = read_json(ref / "data" / "integrity.json")["splits"]
+        fit = read_json(ref / "spectral" / "spectral_fit.json")
+        same = {"train_x": sha256_array(np.asarray(tr.x)) == integ["train"]["cache_x_sha256"],
+                "val_x": sha256_array(np.asarray(va.x)) == integ["val"]["cache_x_sha256"],
+                "train_y": sha256_array(tr.y) == integ["train"]["cache_y_sha256"],
+                "val_y": sha256_array(va.y) == integ["val"]["cache_y_sha256"],
+                "pixel_indices": sha256_array(sp["pixel_indices"]) == fit["sampling"]["pixel_indices_sha256"],
+                "mu_sigma_cov_eig": bool(np.array_equal(sp["mu"], np.array(fit["standardization"]["mu"]))
+                                         and np.array_equal(sp["sigma"], np.array(fit["standardization"]["sigma"]))
+                                         and np.array_equal(sp["cov"], np.array(fit["covariance_standardized"]))
+                                         and np.array_equal(sp["eigenvectors"], np.array(fit["eigenvectors_columns"]))
+                                         and np.array_equal(sp["random3"], np.array(fit["random3"]["matrix"])))}
+        record("inputs_identical_to_reference_pilot", all(same.values()), reference=str(ref), **same)
 
     # 1. Patch layout with a numbered image.
     num = torch.arange(2 * 10 * 64 * 64, dtype=torch.float64, device=dev).reshape(2, 10, 64, 64)
@@ -187,13 +213,35 @@ def main() -> int:
     overhead_s = 180.0  # estimate: job start, env check, imports, data to GPU, checkpoint I/O
     est = {a: b["est_train_100ep_s"] + n_ckpt * b["extract_train_val_s"] + 4 * tc["untimed_warmup_steps"]
            * b["step_ms"] / 1000 for a, b in bench.items()}
+    per_seed = (sum(est.values()) + overhead_s) / 3600
     estimate = {"per_arm_seconds_estimate": est, "job_overhead_seconds_estimate": overhead_s,
                 "pair_AB_gpu_hours_estimate": (est["A"] + est["B"] + overhead_s) / 3600,
                 "arm_C_gpu_hours_estimate": (est["C"] + overhead_s) / 3600,
-                "all_planned_runs_gpu_hours_estimate": (3 * (est["A"] + est["B"] + est["C"]) + 3 * est["D"]
-                                                        + 6 * overhead_s) / 3600,
+                "all_arms_one_seed_gpu_hours_estimate": per_seed,
+                "all_arms_all_seeds_gpu_hours_estimate": per_seed * len(tc["seeds"]),
                 "fits_100_epoch_schedule": (est["A"] + est["B"] + overhead_s) / 3600 < 0.5 * cfg["budget"]["gpu_hours"],
                 "note": "estimates from 2 timed epochs per arm; run times are measured in the real runs"}
+
+    # Pilot 02+: bit-identical reruns under deterministic algorithms, and their throughput cost.
+    if tc.get("deterministic"):
+        dcfg = copy.deepcopy(cfg)
+        dcfg["train"].update(epochs=2, checkpoint_epochs=[0, 2], latest_every_epochs=1, untimed_warmup_steps=0)
+        tmp = cfg["paths"]["runs_dir"] / "_determinism_check"
+        shutil.rmtree(tmp, ignore_errors=True)
+        states = []
+        for rep_i in range(2):
+            train_run(dcfg, "B", 42, x_train[:4096], Qs["B"], cov, tmp / f"rep{rep_i}", dev, log=lambda m: None)
+            states.append(torch.load(tmp / f"rep{rep_i}" / "ckpt_e002.pt", map_location="cpu")["model"])
+        identical = all(torch.equal(states[0][k], states[1][k]) for k in states[0])
+        shutil.rmtree(tmp, ignore_errors=True)
+        record("deterministic_rerun_bit_identical", identical, **determinism)
+        ref_bench = cfg["paths"]["results"].parent.parent / cfg.get("reference_results_dir", "") / "checks" / "benchmark.json"
+        if ref_bench.is_file():
+            rb = read_json(ref_bench)["bench"]
+            ratio = {a: bench[a]["images_per_s"] / rb[a]["images_per_s"] for a in bench if a in rb}
+            record("deterministic_throughput_within_limit",
+                   min(ratio.values()) >= 1 - tc.get("deterministic_max_slowdown", 0.3),
+                   throughput_ratio_vs_reference=ratio)
     write_json(results_path(cfg, "checks", "checks.json"),
                {"all_passed": ok, "checks": checks, "data_load_s": load_s,
                 "provenance": provenance(cfg, seconds=time.time() - t_job)})

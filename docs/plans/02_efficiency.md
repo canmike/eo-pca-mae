@@ -1,7 +1,6 @@
 # Sentinel-2 PCA-MAE pilot 02: learning speed
 
-> **Status: DRAFT for review. Do not execute.** Nothing in this plan runs until the status line says
-> **APPROVED** with a date. Decisions waiting on the reviewer are listed in Section 9.
+> **Status: APPROVED 2026-12-15** by the user, with every Section 9 item at its recommended default.
 
 Drafted by a Claude agent (Claude Code), 2026-12-15, as a follow-up to
 [pilot 01](01_pilot.md) ([memo](../results/01_pilot.md)).
