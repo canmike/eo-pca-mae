@@ -58,4 +58,8 @@ sbatch jobs/env_check.sbatch  # the same on a GPU node; output in logs/env-check
 - **SLURM jobs:** copy `jobs/gpu_template.sbatch` and submit from the repo root with `sbatch jobs/<name>.sbatch`. Jobs only `source jobs/env.sh`; they never run `uv sync`, so many jobs can share one `.venv`. Logs go to `logs/`.
   - Cluster `hpda2`. Partitions: `hpda2_compute_gpu` (4 × A100 80 GB per node, up to 10 days) and `hpda2_testgpu` (2 hours, for short tests).
   - One GPU = a quarter node: `--gres=gpu:1 --cpus-per-task=24`. Memory comes with the CPUs (about 10.5 GB each, so about 250 GB).
+  - CPU-only steps (data preparation, probes): partition `hpda2_compute` via `jobs/cpu.sbatch`. Login nodes have a single core.
+  - Compute nodes have **no `git`**. Submit with `jobs/submit.sh` (it exports the commit and dirty files, which every output's provenance records).
+  - On 2026-12-15, `hpda2_compute_gpu` was fully allocated (`sbatch --test-only` predicted starts days ahead), while `hpda2_testgpu` (same A100-SXM4-80GB) started jobs at once. Short jobs (≤ 2 h) can use it. `scripts/run_pilot.py` picks whichever partition `sbatch --test-only` expects to start first.
+  - Do not edit code that a queued job will import: jobs read the working tree when they start, not when they are submitted.
 

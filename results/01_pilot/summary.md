@@ -12,11 +12,19 @@ Few-shot: mean ± SD over the five label draws (sample seeds 101–105); the SD 
 | C · Random-3 | not run |  |  |  |  |  |  |  |
 | D · Residual-7 | not run |  |  |  |  |  |  |  |
 
-## test
+## Test (epoch 100, frozen encoder)
 
-not evaluated yet
+Few-shot: mean ± SD over the five label draws (sample seeds 101–105); the SD measures label sampling, not pretraining variability. Δ vs A: matched pretraining seeds, full-label macro-F1.
+
+| Arm | Paired seeds | 10-shot F1 | 100-shot F1 | Full F1 | Δ vs A (pp) | Accuracy | Train time | Peak VRAM |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Untrained | 42 | 50.33 ± 4.17 | 65.70 ± 1.23 | 74.79 |  | 79.24 | 0 s |  |
+| A · Raw | 42 | 58.10 ± 3.90 | 68.91 ± 1.47 | 77.62 |  | 81.22 | 110 s | 3.88 GiB |
+| B · PCA-3 | 42 | 58.72 ± 3.52 | 70.38 ± 1.44 | 78.02 | +0.40 | 81.80 | 114 s | 3.79 GiB |
+| C · Random-3 | not run |  |  |  |  |  |  |  |
+| D · Residual-7 | not run |  |  |  |  |  |  |  |
 
 ## GPU ledger
 
-0.102 of 5.0 GPU-hours used (3 GPU jobs; see gpu_ledger.csv).
+0.105 of 5.0 GPU-hours used (4 GPU jobs; see gpu_ledger.csv).
 

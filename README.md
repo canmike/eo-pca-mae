@@ -1,10 +1,14 @@
 # eo-pca-mae
 Investigating spectral PCA reconstruction targets for efficient masked autoencoder pretraining in Earth observation.
 
-**Pilot 01** ([plan](docs/plans/01_pilot.md), [decision memo](docs/results/01_pilot.md)): with identical 10-band
+**Pilot 01** ([plan](docs/plans/01_pilot.md), [decision memo](docs/results/01_pilot.md), [deviations](docs/results/01_pilot_deviations.md)): with identical 10-band
 Sentinel-2 inputs (EuroSAT-Spatial, longitude split) and the same pretraining budget, does reconstructing three
 globally fitted spectral principal components (arm B) instead of the raw bands (arm A) improve the accuracy or
 learning speed of a frozen MAE encoder? Arm C (three random orthonormal directions) controls for target size.
+
+**Result (2026-12-15): NO-GO for this formulation, provisional (one paired seed).** Validation macro-F1 at epoch
+100: A 81.36 %, B 80.94 % (Δ −0.43 pp), no learning-speed advantage; test +0.40 pp. The spend order stopped after
+the paired screen (C, repeats and D not triggered). 0.105 of 5 GPU-hours used. Details in the memo.
 
 Written by a Claude agent (Claude Code), 2026-12-15.
 

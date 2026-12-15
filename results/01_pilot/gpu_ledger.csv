@@ -8,4 +8,6 @@ job_id,name,partition,state,start,end,elapsed_s,gpus,gpu_hours,node,gpu_device,p
 15994794,p01-pretrain-s42-AB,hpda2_compute_gpu,CANCELLED,None,2026-12-15T07:57:37,0,0,0.0,None assigned,,pilot
 15994799,p01-pretrain-s42-AB,hpda2_compute_gpu,CANCELLED,None,2026-12-15T07:58:41,0,0,0.0,None assigned,,pilot
 15994815,p01-pretrain-s42-AB,hpda2_testgpu,COMPLETED,2026-12-15T07:58:41,2026-12-15T08:02:55,254,1,0.07055555555555555,hpdar01c06s02,"NVIDIA A100-SXM4-80GB, GPU-d4623d74-a568-5e16-9362-65acbf5a7e03, 610.43.02, 81920 MiB",pilot
-15994836,p01-probe-val,hpda2_compute,RUNNING,2026-12-15T08:02:55,Unknown,10,0,0.0,hpdar07c02s01,,pilot
+15994836,p01-probe-val,hpda2_compute,COMPLETED,2026-12-15T08:02:55,2026-12-15T08:03:54,59,0,0.0,hpdar07c02s01,,pilot
+15994885,p01-extract-test,hpda2_testgpu,COMPLETED,2026-12-15T08:06:02,2026-12-15T08:06:12,10,1,0.002777777777777778,hpdar01c06s02,"NVIDIA A100-SXM4-80GB, GPU-d4623d74-a568-5e16-9362-65acbf5a7e03, 610.43.02, 81920 MiB",pilot
+15994886,p01-probe-test,hpda2_compute,COMPLETED,2026-12-15T08:06:12,2026-12-15T08:06:33,21,0,0.0,hpdar07c02s01,,pilot
