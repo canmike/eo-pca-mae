@@ -1,0 +1,322 @@
+{
+  "embedding_sha256": {
+    "A_s42/e100": "67ed353e23aff7afe1dfd6f6ecff190c8f497e42ea89d4e336c736897b141a4c",
+    "A_s43/e100": "5c14c0c2e8c86e0ccd66616164d945a090280b2034acd94f3332150b3329019e",
+    "A_s44/e100": "4849e6349bf492ef1150502574cf89ffc33d52a4c1e38d8edbeb921343335096",
+    "D1_s42/e100": "7605bd5058b1e50fb16319273f6c37b5ef859a0543748c8010504192e0eb0649",
+    "D1_s43/e100": "4d3b0b6a0193d127327d6d75389ac3d294e013d718fedf60b03b30df554557e0",
+    "D1_s44/e100": "e53445758001f47ce02e0badd1c6242a2ebd1d8afcc7ec80a5b1e4ad60910edf",
+    "D2_s42/e100": "17c92d715ed609e2cd07d26c81bdf15a244e574386790be9f67c6115e4e5e299",
+    "D2_s43/e100": "a3693912bf6bce6ee92e1873f2876220a113b1125818424c9ebee768854bf2b0",
+    "D2_s44/e100": "9dd0a25762cd816fa2fd62cd8a1b25e5bf23b4764be014688aa126fcc9eb3ef6",
+    "D3_s42/e100": "8edf2f4779157a073653f7e1e34706a31ce91a67f875d7b4194bfeee8287cb18",
+    "D3_s43/e100": "82969bc5333f2321f0775385569e139ae77ed0e22cef2c2bdbda7e5367590aa9",
+    "D3_s44/e100": "60fd890cf6e1f8274081aee2aea4e3680186c42a0d79d0ccd03324bab7f13f7a",
+    "D4_s42/e100": "0f3440ea4ef913cce507d5c1ec3d916fc7e953bd15128815af7b48f0f4722ca1",
+    "D4_s43/e100": "f80d83565f3c6383664d11c165093946d5d0a6ade66aa3136db6bb0505f49bfa",
+    "D4_s44/e100": "5963904f23836d0d86cc4313dd507da87c1e5105ec8292a064e4d8a0bc5baaae",
+    "D5_s42/e100": "710615dc7921c14c748a03e3c390695e26217f88f06400e644a6a5bba93635a2",
+    "D5_s43/e100": "c58c773e24a8fad23a811d4e5b8e76396b97bce0b46268c8aa2da3e495fd5dfd",
+    "D5_s44/e100": "608a09790ebbc4667db7a38c0bbd88d5e198307446989884637830c5fae8138b"
+  },
+  "provenance": {
+    "time_utc": "2026-12-16T17:55:52Z",
+    "argv": [
+      "scripts/08_extract_test.py",
+      "--config",
+      "configs/pilot03.yaml"
+    ],
+    "git": {
+      "commit": "bd2cec19aeae0dd970c588bfe3b5ae398af55b00",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "bd2cec19aeae0dd970c588bfe3b5ae398af55b00"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar01c04s01",
+      "slurm_job_id": "16009442",
+      "slurm_job_name": "p03-extract-test",
+      "cpus": 24,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_memory_gib": 79.3,
+      "cuda_runtime": "13.2",
+      "bf16": true
+    },
+    "config": {
+      "plan": "docs/plans/03_fixed_pc_targets.md",
+      "results_dir": "results/03_fixed_pc_targets",
+      "job_prefix": "p03-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "removed_pcs": [],
+          "channels": 10,
+          "expected_energy_pct": 100.0
+        },
+        "D1": {
+          "name": "-PC1",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1
+          ],
+          "channels": 10,
+          "expected_energy_pct": 37.543
+        },
+        "D2": {
+          "name": "-PC1-2",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2
+          ],
+          "channels": 10,
+          "expected_energy_pct": 7.508
+        },
+        "D3": {
+          "name": "-PC1-3",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.145
+        },
+        "D4": {
+          "name": "-PC1-4",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "channels": 10,
+          "expected_energy_pct": 1.237
+        },
+        "D5": {
+          "name": "-PC1-3,9-10",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            9,
+            10
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.08
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3,
+        "job_groups": [
+          [
+            "A",
+            "D2"
+          ],
+          [
+            "D1",
+            "D3"
+          ],
+          [
+            "D4",
+            "D5"
+          ]
+        ]
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "fixed_pc",
+        "primary_arm": "D2",
+        "baseline_arm": "A",
+        "epoch": 100,
+        "go_mean_pp": 1.0,
+        "replicate_mean_pp": 0.5,
+        "replicate_seed_pp": 1.0,
+        "candidate_mean_pp": 1.0,
+        "test_min_mean_pp": 0.5,
+        "test_min_seeds_positive": 2,
+        "repro_flag_pp": 0.5,
+        "pilot02_A_val_f1": {
+          "42": 81.36,
+          "43": 82.08,
+          "44": 82.49
+        }
+      },
+      "budget": {
+        "gpu_hours": 1.5,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "03_fixed_pc_targets",
+      "pilot02_results_dir": "results/02_efficiency",
+      "diagnostic": {
+        "mask_seed": 303,
+        "epoch": 100
+      },
+      "config_file": "configs/pilot03.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/03_fixed_pc_targets"
+      }
+    },
+    "seconds": 11.5226731300354
+  }
+}

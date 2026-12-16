@@ -1,0 +1,665 @@
+{
+  "epoch": 100,
+  "mask_seed": 303,
+  "mask_sha256": "633d2c51593a0f0f72af8527a8ddfa8f97930362c4c00969075b750838c6affa",
+  "n_images": 5400,
+  "forward_dtype": "float32 (no autocast)",
+  "per_run": {
+    "A_s42": {
+      "arm": "A",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.15693794824867163,
+      "own_target_error_fraction_by_pc": [
+        0.5085697913107795,
+        0.324322081102572,
+        0.11046794969909139,
+        0.014123212200354724,
+        0.018213533503582468,
+        0.005177796580013242,
+        0.010048251583214568,
+        0.004976679267237209,
+        0.0028766289651426954,
+        0.0012240757880121814
+      ],
+      "original_error_fraction_in_pc4_10": 0.05664017788755708,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "A_s43": {
+      "arm": "A",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.15728650682811673,
+      "own_target_error_fraction_by_pc": [
+        0.5057258831128777,
+        0.327944660071833,
+        0.11060189165953056,
+        0.013876746048234346,
+        0.018084988756229235,
+        0.004957055968622468,
+        0.010000025047107477,
+        0.004838204410489496,
+        0.0027423846892178716,
+        0.0012281602358580035
+      ],
+      "original_error_fraction_in_pc4_10": 0.05572756515575889,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "A_s44": {
+      "arm": "A",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.1576347275216753,
+      "own_target_error_fraction_by_pc": [
+        0.5065629843893206,
+        0.3264881543997272,
+        0.11053905576414265,
+        0.013981908895375452,
+        0.018104862289362797,
+        0.005157562440247578,
+        0.010117998359953879,
+        0.004946558766044317,
+        0.0028337219598045843,
+        0.0012671927360207603
+      ],
+      "original_error_fraction_in_pc4_10": 0.056409805446809375,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D1_s42": {
+      "arm": "D1",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.19958814114425452,
+      "own_target_error_fraction_by_pc": [
+        0.00035476315292766095,
+        0.653216639651426,
+        0.23457176995876589,
+        0.02841456392836288,
+        0.037122583387201334,
+        0.010003013962301341,
+        0.020373157506797565,
+        0.009436317168260669,
+        0.0043310896167067115,
+        0.0021761016672499846
+      ],
+      "original_error_fraction_in_pc4_10": 0.008401551106235965,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D1_s43": {
+      "arm": "D1",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.19638187082534925,
+      "own_target_error_fraction_by_pc": [
+        0.00034697328314130276,
+        0.6542444388743596,
+        0.2332932196904786,
+        0.02821224750933756,
+        0.03766018853445421,
+        0.009957699870399813,
+        0.02062423450296251,
+        0.009518293862077793,
+        0.00401942075378807,
+        0.002123283119000677
+      ],
+      "original_error_fraction_in_pc4_10": 0.008295549429397232,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D1_s44": {
+      "arm": "D1",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.19572131555132638,
+      "own_target_error_fraction_by_pc": [
+        0.00035725924312293955,
+        0.6528866326458096,
+        0.23391115397580417,
+        0.02826869076052698,
+        0.037805234290461356,
+        0.010046034199835456,
+        0.020697193257185817,
+        0.00951939503662791,
+        0.004336097387079524,
+        0.0021723092035461377
+      ],
+      "original_error_fraction_in_pc4_10": 0.008323513545430166,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D2_s42": {
+      "arm": "D2",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3359524381810121,
+      "own_target_error_fraction_by_pc": [
+        0.00023481242803285838,
+        0.0002176008969152185,
+        0.6833344036360829,
+        0.08261839609174787,
+        0.10782270094896207,
+        0.02754332515497692,
+        0.05859032598586477,
+        0.026346782219529744,
+        0.009383589011259658,
+        0.003908063626628113
+      ],
+      "original_error_fraction_in_pc4_10": 0.006354726352610049,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D2_s43": {
+      "arm": "D2",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3337504315705641,
+      "own_target_error_fraction_by_pc": [
+        0.0002662879214263467,
+        0.00024961237579601304,
+        0.6821109726522414,
+        0.08242410343633674,
+        0.10845006327149487,
+        0.027589504531324586,
+        0.05899726196932926,
+        0.026382705937645915,
+        0.009437329788677505,
+        0.004092158115727535
+      ],
+      "original_error_fraction_in_pc4_10": 0.00633762019961097,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D2_s44": {
+      "arm": "D2",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.334103742170966,
+      "own_target_error_fraction_by_pc": [
+        0.0002694606445608503,
+        0.0002573653915941148,
+        0.6817300307993945,
+        0.08257589301959005,
+        0.10837811622995924,
+        0.027671740650396383,
+        0.059004111781761175,
+        0.026552103225943934,
+        0.009524850452341091,
+        0.004036327804458616
+      ],
+      "original_error_fraction_in_pc4_10": 0.006351147067349068,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D3_s42": {
+      "arm": "D3",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3710581212449889,
+      "own_target_error_fraction_by_pc": [
+        0.0002408510062736178,
+        0.0002334520936551585,
+        0.0002411902282387425,
+        0.26597907205457105,
+        0.34114360612243705,
+        0.08652421439753703,
+        0.1843242719045259,
+        0.08221567728816273,
+        0.028253458986124202,
+        0.01084420591847454
+      ],
+      "original_error_fraction_in_pc4_10": 0.006188121461458008,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D3_s43": {
+      "arm": "D3",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3696920906537,
+      "own_target_error_fraction_by_pc": [
+        0.00026535201909883,
+        0.00024938913695745035,
+        0.00025434919449037884,
+        0.26425875544266764,
+        0.3421960057736335,
+        0.08651347523495816,
+        0.18497765886993192,
+        0.08233667870718701,
+        0.028195990449448965,
+        0.01075234517162612
+      ],
+      "original_error_fraction_in_pc4_10": 0.006165063168082475,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D3_s44": {
+      "arm": "D3",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3713889831443861,
+      "own_target_error_fraction_by_pc": [
+        0.00022276610864726333,
+        0.00022236446439051724,
+        0.0002256137938442938,
+        0.2664980152118268,
+        0.3410458057511805,
+        0.08660039374346375,
+        0.184284707026901,
+        0.0819430306679782,
+        0.02817534725645169,
+        0.010781955975316
+      ],
+      "original_error_fraction_in_pc4_10": 0.006194192430401343,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D4_s42": {
+      "arm": "D4",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.4715878140862686,
+      "own_target_error_fraction_by_pc": [
+        0.00011607565529093003,
+        0.00012067208003047312,
+        0.00012128423534420112,
+        0.00012129293612198192,
+        0.46563261814978063,
+        0.11833851894897654,
+        0.25146773927387556,
+        0.11179413509704504,
+        0.038020586879449425,
+        0.01426707674408531
+      ],
+      "original_error_fraction_in_pc4_10": 0.010153933376531872,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D4_s43": {
+      "arm": "D4",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.4706332063395752,
+      "own_target_error_fraction_by_pc": [
+        0.0001476383262873389,
+        0.0001431752778183286,
+        0.00014468988544361907,
+        0.00013566431535727742,
+        0.4662223026892658,
+        0.11779108320099355,
+        0.25160683123048355,
+        0.11156536045399673,
+        0.03796388623707575,
+        0.014279368383277992
+      ],
+      "original_error_fraction_in_pc4_10": 0.010145143959300558,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D4_s44": {
+      "arm": "D4",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.4709594093190851,
+      "own_target_error_fraction_by_pc": [
+        0.00013668595822421617,
+        0.00013973587989255136,
+        0.00013713588353283105,
+        0.00014471139328933453,
+        0.465979351082852,
+        0.11807226540644367,
+        0.25153701142655743,
+        0.11155602444059552,
+        0.038037938837029904,
+        0.014259139691582582
+      ],
+      "original_error_fraction_in_pc4_10": 0.01014714715724104,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D5_s42": {
+      "arm": "D5",
+      "seed": 42,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.3681253574699065,
+      "own_target_error_fraction_by_pc": [
+        0.00022874227965707916,
+        0.00022106323496768083,
+        0.00023310982065231388,
+        0.2766514646214422,
+        0.3547776617864766,
+        0.09013604165218778,
+        0.1916885357026185,
+        0.08562900716787161,
+        0.0002121906872634548,
+        0.00022218304686284437
+      ],
+      "original_error_fraction_in_pc4_10": 0.006483871082762481,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D5_s43": {
+      "arm": "D5",
+      "seed": 43,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.36676773823969855,
+      "own_target_error_fraction_by_pc": [
+        0.0002487696927725458,
+        0.00024223641020437936,
+        0.00024798065428928114,
+        0.27499464942565743,
+        0.3558039416623805,
+        0.09001128596750303,
+        0.19231967441620645,
+        0.0856572108386495,
+        0.00024309912955213368,
+        0.0002311518027848159
+      ],
+      "original_error_fraction_in_pc4_10": 0.00646105134444694,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    },
+    "D5_s44": {
+      "arm": "D5",
+      "seed": 44,
+      "n_hidden_pixels": 16588800,
+      "val_normalized_loss_own_target": 0.36935063107201954,
+      "own_target_error_fraction_by_pc": [
+        0.00016683734574953778,
+        0.0001630952311321458,
+        0.00016940136035490636,
+        0.2795917575494641,
+        0.3537341820080355,
+        0.08980731356207824,
+        0.19109333295280242,
+        0.08496151717215274,
+        0.0001617878510286506,
+        0.00015077496720172792
+      ],
+      "original_error_fraction_in_pc4_10": 0.0065043642298325535,
+      "target_variance_fraction_in_pc4_10": 0.015498538233155546
+    }
+  },
+  "provenance": {
+    "time_utc": "2026-12-16T17:44:38Z",
+    "argv": [
+      "scripts/15_decoder_diag.py",
+      "--config",
+      "configs/pilot03.yaml"
+    ],
+    "git": {
+      "commit": "73585140d4af37bfe950e8b90711295523767e2f",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "73585140d4af37bfe950e8b90711295523767e2f"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar12c05s03",
+      "slurm_job_id": "16009372",
+      "slurm_job_name": "p03-decoder-diag",
+      "cpus": 24
+    },
+    "config": {
+      "plan": "docs/plans/03_fixed_pc_targets.md",
+      "results_dir": "results/03_fixed_pc_targets",
+      "job_prefix": "p03-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "removed_pcs": [],
+          "channels": 10,
+          "expected_energy_pct": 100.0
+        },
+        "D1": {
+          "name": "-PC1",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1
+          ],
+          "channels": 10,
+          "expected_energy_pct": 37.543
+        },
+        "D2": {
+          "name": "-PC1-2",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2
+          ],
+          "channels": 10,
+          "expected_energy_pct": 7.508
+        },
+        "D3": {
+          "name": "-PC1-3",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.145
+        },
+        "D4": {
+          "name": "-PC1-4",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "channels": 10,
+          "expected_energy_pct": 1.237
+        },
+        "D5": {
+          "name": "-PC1-3,9-10",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            9,
+            10
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.08
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3,
+        "job_groups": [
+          [
+            "A",
+            "D2"
+          ],
+          [
+            "D1",
+            "D3"
+          ],
+          [
+            "D4",
+            "D5"
+          ]
+        ]
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "fixed_pc",
+        "primary_arm": "D2",
+        "baseline_arm": "A",
+        "epoch": 100,
+        "go_mean_pp": 1.0,
+        "replicate_mean_pp": 0.5,
+        "replicate_seed_pp": 1.0,
+        "candidate_mean_pp": 1.0,
+        "test_min_mean_pp": 0.5,
+        "test_min_seeds_positive": 2,
+        "repro_flag_pp": 0.5,
+        "pilot02_A_val_f1": {
+          "42": 81.36,
+          "43": 82.08,
+          "44": 82.49
+        }
+      },
+      "budget": {
+        "gpu_hours": 1.5,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "03_fixed_pc_targets",
+      "pilot02_results_dir": "results/02_efficiency",
+      "diagnostic": {
+        "mask_seed": 303,
+        "epoch": 100
+      },
+      "config_file": "configs/pilot03.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/03_fixed_pc_targets"
+      }
+    },
+    "seconds": 91.95111799240112
+  }
+}

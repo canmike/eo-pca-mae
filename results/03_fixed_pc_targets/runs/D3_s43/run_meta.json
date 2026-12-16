@@ -1,0 +1,510 @@
+{
+  "arm": "D3",
+  "seed": 43,
+  "out_chans": 10,
+  "epochs": 100,
+  "steps_per_epoch": 63,
+  "total_steps": 6300,
+  "warmup_steps": 630,
+  "trainable_params": 3296832,
+  "train_time_s": 122.12734436523169,
+  "untimed_warmup_s": 0.4062543613836169,
+  "peak_allocated_gib": 3.875035285949707,
+  "images_per_s_mean": 13205.887742689232,
+  "bf16_autocast": true,
+  "microbatch_size": 256,
+  "grad_accum": 1,
+  "resumed_from_epoch": null,
+  "init_fingerprints": {
+    "body": "c1c88a1932e0467f",
+    "head": "ebcfacb6c75603f0",
+    "full": "ffef780935e90228"
+  },
+  "first_batch": {
+    "epoch1_batch0": "44997a08e0cba89a",
+    "epoch1_batch0_input": "1f4adee6f3b56e4a"
+  },
+  "checkpoint_epochs": [
+    0,
+    10,
+    25,
+    50,
+    100
+  ],
+  "complete_training": true,
+  "checkpoint_train_time_s": {
+    "0": 0.0,
+    "10": 12.226180116645992,
+    "25": 30.55198386311531,
+    "50": 61.202441728673875,
+    "100": 122.12734436523169
+  },
+  "complete": true,
+  "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D3_s43",
+  "projection": "pc_remove",
+  "Q": [
+    [
+      0.5388989385947028,
+      -0.38058394955464137,
+      -0.23118182882964883,
+      -0.11615025912323633,
+      -0.013428995163198659,
+      0.00930057134662767,
+      -0.005097830282273632,
+      0.04148606690210204,
+      0.1576230978097076,
+      0.0992363245993689
+    ],
+    [
+      -0.38058394955464137,
+      0.6717271889643427,
+      -0.2212344171844218,
+      -0.1395511551931438,
+      -0.04107607621738271,
+      -0.017322234303113613,
+      -0.027514097868350518,
+      0.006479893898644668,
+      0.06385016758028812,
+      0.019577418215316333
+    ],
+    [
+      -0.23118182882964883,
+      -0.2212344171844218,
+      0.7848610398877609,
+      -0.1717813811355392,
+      0.0028505117360646177,
+      0.035669417808426473,
+      0.03348584371068682,
+      0.04125651166836242,
+      -0.10415595488088837,
+      -0.1483352369335079
+    ],
+    [
+      -0.11615025912323633,
+      -0.1395511551931438,
+      -0.1717813811355392,
+      0.8244799691678225,
+      -0.053037232143329345,
+      -0.025696301151901316,
+      -0.0232878698154898,
+      -0.02879335801577187,
+      -0.188480862627573,
+      -0.20461875105757718
+    ],
+    [
+      -0.013428995163198659,
+      -0.04107607621738271,
+      0.0028505117360646177,
+      -0.053037232143329345,
+      0.7737006079471822,
+      -0.2384625566838123,
+      -0.23835280775084602,
+      -0.23328796875018312,
+      -0.04665777072644839,
+      0.011074566113840048
+    ],
+    [
+      0.00930057134662767,
+      -0.017322234303113613,
+      0.035669417808426473,
+      -0.025696301151901316,
+      -0.2384625566838123,
+      0.7431146108903557,
+      -0.2571044144713998,
+      -0.25086592035680233,
+      -0.018176309231912484,
+      0.048424778664460544
+    ],
+    [
+      -0.005097830282273632,
+      -0.027514097868350518,
+      0.03348584371068682,
+      -0.0232878698154898,
+      -0.23835280775084602,
+      -0.2571044144713998,
+      0.7419668612958942,
+      -0.24955911418509294,
+      -0.0036478831627765862,
+      0.061624658556021686
+    ],
+    [
+      0.04148606690210204,
+      0.006479893898644668,
+      0.04125651166836242,
+      -0.02879335801577187,
+      -0.23328796875018312,
+      -0.25086592035680233,
+      -0.24955911418509294,
+      0.7517393324257916,
+      -0.04766742654586452,
+      0.020594832618915072
+    ],
+    [
+      0.1576230978097076,
+      0.06385016758028812,
+      -0.10415595488088837,
+      -0.188480862627573,
+      -0.04665777072644839,
+      -0.018176309231912484,
+      -0.0036478831627765862,
+      -0.04766742654586452,
+      0.586833609616184,
+      -0.402953749793137
+    ],
+    [
+      0.0992363245993689,
+      0.019577418215316333,
+      -0.1483352369335079,
+      -0.20461875105757718,
+      0.011074566113840048,
+      0.048424778664460544,
+      0.061624658556021686,
+      0.020594832618915072,
+      -0.402953749793137,
+      0.5826778412099584
+    ]
+  ],
+  "energy": 0.2144925936832186,
+  "extract_seconds": 3.605882167816162,
+  "embedding_sha256": {
+    "e000_train": "12e5b285f037810c4b8a49afcfe43d41673d107d83a2d175bc9828a0d79c3872",
+    "e000_val": "3071d2dc3d172fb384343a72b3210b580fd15fd9ce4d7f2cd51ee12c43e416cb",
+    "e010_train": "136952353902369869c179c9dab21ac10301ed2a06004b4c1ea780a896f5fba6",
+    "e010_val": "dee3c900319f418a00720eb5c2d6b0e00ab0b54742f8b46197b2f40360b5eae8",
+    "e025_train": "e0d61930e25c13b5779262c187ac39db3be3ef2250086fb9ce4e42b2c82d93e8",
+    "e025_val": "cf518109087919ef80fc211065472d2154bc32913f96d0f5fedfe81c3161387e",
+    "e050_train": "7ba7b246f6d69ca3f2f079915ca12e8fec5c1b0acd78b06e88db5d10ea715e83",
+    "e050_val": "f084526a3d3afaa5323f2b1c7b5955b8caaf4ae4261168dd46a9023338c0f780",
+    "e100_train": "e55c3544db6eaae61e50c06809c8ef1379e2748ba28660433f383d76249706ed",
+    "e100_val": "6fac7ee6c3716be2bb309ef04199ca35427ef62ba65a906d3aa0c7ec2d11e508"
+  },
+  "data_load_seconds": 12.563966035842896,
+  "determinism": {
+    "deterministic_algorithms": true,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "removed_pcs": [
+    1,
+    2,
+    3
+  ],
+  "run_order_in_job": [
+    "D1_s42",
+    "D3_s42",
+    "D3_s43",
+    "D1_s43",
+    "D1_s44",
+    "D3_s44"
+  ],
+  "arm_order_in_job": [
+    "D3",
+    "D1"
+  ],
+  "final_loss": 0.4198487599690755,
+  "provenance": {
+    "time_utc": "2026-12-15T17:15:14Z",
+    "argv": [
+      "scripts/05_pretrain.py",
+      "--config",
+      "configs/pilot03.yaml",
+      "--seed",
+      "42",
+      "43",
+      "44",
+      "--arms",
+      "D1",
+      "D3"
+    ],
+    "git": {
+      "commit": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "dirty": false,
+      "dirty_files": [],
+      "source": "submit environment",
+      "head_at_runtime": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "hpdar01c04s01",
+      "slurm_job_id": "15999273",
+      "slurm_job_name": "p03-pretrain-D1D3",
+      "cpus": 24,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_memory_gib": 79.3,
+      "cuda_runtime": "13.2",
+      "bf16": true
+    },
+    "config": {
+      "plan": "docs/plans/03_fixed_pc_targets.md",
+      "results_dir": "results/03_fixed_pc_targets",
+      "job_prefix": "p03-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "removed_pcs": [],
+          "channels": 10,
+          "expected_energy_pct": 100.0
+        },
+        "D1": {
+          "name": "-PC1",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1
+          ],
+          "channels": 10,
+          "expected_energy_pct": 37.543
+        },
+        "D2": {
+          "name": "-PC1-2",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2
+          ],
+          "channels": 10,
+          "expected_energy_pct": 7.508
+        },
+        "D3": {
+          "name": "-PC1-3",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.145
+        },
+        "D4": {
+          "name": "-PC1-4",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "channels": 10,
+          "expected_energy_pct": 1.237
+        },
+        "D5": {
+          "name": "-PC1-3,9-10",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            9,
+            10
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.08
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3,
+        "job_groups": [
+          [
+            "A",
+            "D2"
+          ],
+          [
+            "D1",
+            "D3"
+          ],
+          [
+            "D4",
+            "D5"
+          ]
+        ]
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "fixed_pc",
+        "primary_arm": "D2",
+        "baseline_arm": "A",
+        "epoch": 100,
+        "go_mean_pp": 1.0,
+        "replicate_mean_pp": 0.5,
+        "replicate_seed_pp": 1.0,
+        "candidate_mean_pp": 1.0,
+        "test_min_mean_pp": 0.5,
+        "test_min_seeds_positive": 2,
+        "repro_flag_pp": 0.5,
+        "pilot02_A_val_f1": {
+          "42": 81.36,
+          "43": 82.08,
+          "44": 82.49
+        }
+      },
+      "budget": {
+        "gpu_hours": 1.5,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "03_fixed_pc_targets",
+      "pilot02_results_dir": "results/02_efficiency",
+      "diagnostic": {
+        "mask_seed": 303,
+        "epoch": 100
+      },
+      "config_file": "configs/pilot03.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/03_fixed_pc_targets"
+      }
+    }
+  }
+}

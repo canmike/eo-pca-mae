@@ -115,7 +115,8 @@ def train_run(cfg: dict, arm: str, seed: int, x_train: torch.Tensor, Q: np.ndarr
 
     model = make_model(cfg, d, seed).to(device).train()
     init_fp = {"body": state_fingerprint(body_state(model)), "head": state_fingerprint(
-        {k: v for k, v in model.state_dict().items() if k.startswith("head.")})}
+        {k: v for k, v in model.state_dict().items() if k.startswith("head.")}),
+        "full": state_fingerprint(model.state_dict())}
     opt = torch.optim.AdamW(param_groups(model, tc["weight_decay"]), lr=0.0, betas=tuple(tc["betas"]),
                             fused=is_cuda)
     n_params = sum(q.numel() for q in model.parameters() if q.requires_grad)

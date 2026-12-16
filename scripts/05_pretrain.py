@@ -24,14 +24,14 @@ import torch
 
 from eo_pca_mae.config import add_config_arg, load_config, provenance, read_json, results_path, sha256_array, write_json
 from eo_pca_mae.data import load_split, standardize_chunked
-from eo_pca_mae.spectral import projection
+from eo_pca_mae.spectral import arm_matrix
 from eo_pca_mae.train import configure_determinism, ckpt_path, extract_embeddings, load_model, run_name, train_run, write_history_csv
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, nargs="+", required=True)
-    ap.add_argument("--arms", nargs="+", required=True, choices=["A", "B", "C", "D"])
+    ap.add_argument("--arms", nargs="+", required=True, help="arm names of the config (pilot 03: A, D1-D5)")
     ap.add_argument("--epochs", type=int, default=None, help="default: train.epochs in configs/pilot.yaml")
     add_config_arg(ap)
     args = ap.parse_args()
@@ -39,6 +39,8 @@ def main() -> int:
     cfg = load_config(args.config)
     if not set(args.seed) <= set(cfg["train"]["seeds"]):
         raise SystemExit(f"seeds {args.seed} must be among the configured pretraining seeds {cfg['train']['seeds']}")
+    if not set(args.arms) <= set(cfg["arms"]):
+        raise SystemExit(f"arms {args.arms} must be among the configured arms {sorted(cfg['arms'])}")
     epochs = args.epochs or cfg["train"]["epochs"]
     determinism = configure_determinism(cfg)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -57,7 +59,15 @@ def main() -> int:
     load_s = time.time() - t0
     print(f"data on GPU: train {tuple(x_train.shape)}, val {tuple(x_val.shape)} in {load_s:.1f}s", flush=True)
 
-    for seed, arm in [(s, a) for s in args.seed for a in args.arms]:
+    # Seed-major order. Pilot 03 rotates the arm order by seed (timing balance only; runs are deterministic).
+    def arms_for(i: int) -> list[str]:
+        if cfg["train"].get("job_groups") is None:
+            return list(args.arms)
+        k = i % len(args.arms)
+        return list(args.arms[k:]) + list(args.arms[:k])
+    order = [(s, a) for i, s in enumerate(args.seed) for a in arms_for(i)]
+    print("run order:", [f"{a}_s{s}" for s, a in order], flush=True)
+    for seed, arm in order:
         name = run_name(arm, seed)
         run_dir = cfg["paths"]["runs_dir"] / name
         emb_dir = run_dir / "emb"
@@ -68,7 +78,7 @@ def main() -> int:
         if done and read_json(meta_path).get("complete"):
             print(f"[{name}] complete, skipping", flush=True)
             continue
-        Q = projection(cfg["arms"][arm]["projection"], sp["eigenvectors"], sp["random3"])
+        Q = arm_matrix(cfg["arms"][arm], sp["eigenvectors"], sp["random3"])
         summary = train_run(cfg, arm, seed, x_train, Q, sp["cov"], run_dir, dev, epochs=epochs,
                             log=lambda s: print(s, flush=True))
         if not summary["complete_training"]:
@@ -93,7 +103,8 @@ def main() -> int:
         meta.update(complete=True, run_dir=str(run_dir), projection=cfg["arms"][arm]["projection"],
                     Q=Q, energy=float(np.trace(Q.T @ sp["cov"] @ Q)), extract_seconds=extract_s,
                     embedding_sha256=emb_hash, data_load_seconds=load_s, determinism=determinism,
-                    arm_order_in_job=[a for s_, a in [(s, a) for s in args.seed for a in args.arms] if s_ == seed],
+                    removed_pcs=cfg["arms"][arm].get("removed_pcs"), run_order_in_job=[f"{a}_s{s}" for s, a in order],
+                    arm_order_in_job=[a for s_, a in order if s_ == seed],
                     final_loss=summary["history"][-1]["loss"] if summary["history"] else None,
                     provenance=provenance(cfg))
         write_json(meta_path, meta)

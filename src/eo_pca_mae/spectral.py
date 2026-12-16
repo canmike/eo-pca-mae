@@ -84,3 +84,53 @@ def projection(kind: str, eigenvectors: np.ndarray, random3: np.ndarray) -> np.n
 def target_energy(q: np.ndarray, cov: np.ndarray) -> float:
     """tr(Q^T Sigma Q): expected squared norm of the target spectrum (the loss normalizer)."""
     return float(np.trace(q.T @ cov @ q))
+
+
+# ----- Pilot 03 (docs/plans/03_fixed_pc_targets.md): fixed PC removal from the ten-band target -----
+
+def pc_removal_projector(eigenvectors: np.ndarray, removed_pcs) -> np.ndarray:
+    """P = U diag(m) U^T in float64 (10 x 10, symmetric, idempotent); `removed_pcs` are one-based PC indices.
+
+    The target of a row-vector pixel x is x @ P (= (P x)^T since P is symmetric): the image with the removed
+    PC scores zeroed and transformed back to band coordinates. No removed PCs -> exactly the identity."""
+    U = np.asarray(eigenvectors, dtype=np.float64)
+    n = U.shape[1]
+    removed = sorted({int(i) for i in removed_pcs})
+    if any(not 1 <= i <= n for i in removed):
+        raise ValueError(f"PC indices must be in 1..{n}: {removed}")
+    if not removed:
+        return np.eye(U.shape[0])
+    keep = np.ones(n, dtype=bool)
+    keep[[i - 1 for i in removed]] = False
+    P = U[:, keep] @ U[:, keep].T
+    return 0.5 * (P + P.T)  # exact symmetry, so the FP32 copy is symmetric too
+
+
+def arm_matrix(arm_cfg: dict, eigenvectors: np.ndarray, random3: np.ndarray) -> np.ndarray:
+    """Target matrix of an arm: pilot-03 `pc_remove` projectors (10 x 10), else the legacy projection Q (10 x d).
+    Either way the loss target of a row-vector pixel x is x @ matrix and the normalizer tr(M^T Sigma M)."""
+    if arm_cfg["projection"] == "pc_remove":
+        return pc_removal_projector(eigenvectors, arm_cfg["removed_pcs"])
+    return projection(arm_cfg["projection"], eigenvectors, random3)
+
+
+def projector_report(P: np.ndarray, eigenvectors: np.ndarray, cov: np.ndarray, removed_pcs) -> dict:
+    """Plan Section 5 algebraic checks of a fixed projector (float64)."""
+    U = np.asarray(eigenvectors, dtype=np.float64)
+    n = U.shape[1]
+    removed = sorted({int(i) for i in removed_pcs})
+    retained = [i for i in range(1, n + 1) if i not in removed]
+    # Image of each eigenvector under P: removed ones vanish, retained ones are unchanged.
+    imgs = P @ U
+    removed_norm = [float(np.linalg.norm(imgs[:, i - 1])) for i in removed]
+    retained_err = [float(np.linalg.norm(imgs[:, i - 1] - U[:, i - 1])) for i in retained]
+    energy = float(np.trace(P.T @ cov @ P))
+    total = float(np.trace(cov))
+    return {"removed_pcs": removed, "retained_pcs": retained,
+            "symmetry_max_abs_err": float(np.abs(P - P.T).max()),
+            "idempotence_max_abs_err": float(np.abs(P @ P - P).max()),
+            "rank": int(np.linalg.matrix_rank(P, tol=1e-8)), "expected_rank": len(retained),
+            "removed_eigvec_image_norm_max": max(removed_norm, default=0.0),
+            "retained_eigvec_change_max": max(retained_err, default=0.0),
+            "energy": energy, "retained_energy_fraction": energy / total,
+            "energy_from_eigenvalues": float(sum(np.asarray(U[:, i - 1] @ cov @ U[:, i - 1]) for i in retained))}
