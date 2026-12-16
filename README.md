@@ -71,6 +71,7 @@ from checkpoints every 5 epochs). B − A per seed:
 |---|---|---|---|---|---|
 | Pilot 01 | Does PCA-3 improve frozen-encoder accuracy or speed? (paired screen, seed 42) | NO-GO (Δ −0.43 pp; no speed signal) | [plan](docs/plans/01_pilot.md) | [memo](docs/results/01_pilot.md), [deviations](docs/results/01_pilot_deviations.md) | [`results/01_pilot/`](results/01_pilot/) |
 | Pilot 02 | Does PCA-3 learn faster? (dense curves, seeds 42–44, random control) | NO-GO on speed; pilot 01's rules on three seeds: REPLICATE (sign flips) | [plan](docs/plans/02_efficiency.md) | [memo](docs/results/02_efficiency.md) | [`results/02_efficiency/`](results/02_efficiency/) |
+| Pilot 03 | Does removing dominant spectral PCs (PC1–2) from the ten-band target improve transfer? (mask sweep D1–D5, seeds 42–44) | NO-GO (val Δ +0.22 pp, sign flips; test −1.18 pp) | [plan](docs/plans/03_fixed_pc_targets.md) | [memo](docs/results/03_fixed_pc_targets.md) | [`results/03_fixed_pc_targets/`](results/03_fixed_pc_targets/) |
 
 Shared setup for both pilots:
 - **Data.** EuroSAT multispectral from TorchGeo, longitude split: 16,200 train, 5,400 validation and 5,400 test
@@ -98,6 +99,7 @@ python -I scripts/01_prepare_data.py --download --workers 1
 # Each pilot, end to end: submits SLURM jobs one at a time and waits (run inside tmux)
 python scripts/run_pilot.py                   # pilot 01: prep, checks, screen, verdict, test, report
 python scripts/run_pilot02.py                 # pilot 02 (needs pilot 01's prep stage)
+python scripts/run_pilot03.py                 # pilot 03 (needs pilot 01's prep stage)
 ```
 
 - **Re-running.** Both entry points skip finished stages, so running them again continues after an interruption.

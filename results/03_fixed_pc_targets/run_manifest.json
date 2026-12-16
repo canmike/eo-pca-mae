@@ -1,0 +1,792 @@
+{
+  "runs": {
+    "A_s42": {
+      "arm": "A",
+      "seed": 42,
+      "removed_pcs": [],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/A_s42",
+      "energy": 9.999999999999613,
+      "train_time_s": 120.55891676805913,
+      "peak_allocated_gib": 3.876500129699707,
+      "images_per_s": 13377.691532371955,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "A_s43": {
+      "arm": "A",
+      "seed": 43,
+      "removed_pcs": [],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/A_s43",
+      "energy": 9.999999999999613,
+      "train_time_s": 138.9576392825693,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11606.4147917797,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "A_s44": {
+      "arm": "A",
+      "seed": 44,
+      "removed_pcs": [],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/A_s44",
+      "energy": 9.999999999999613,
+      "train_time_s": 135.20604666974396,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11928.460595696923,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D1_s42": {
+      "arm": "D1",
+      "seed": 42,
+      "removed_pcs": [
+        1
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D1_s42",
+      "energy": 3.754267711308506,
+      "train_time_s": 122.05934723746032,
+      "peak_allocated_gib": 3.876500129699707,
+      "images_per_s": 13213.244511806039,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D1_s43": {
+      "arm": "D1",
+      "seed": 43,
+      "removed_pcs": [
+        1
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D1_s43",
+      "energy": 3.754267711308506,
+      "train_time_s": 123.00597040727735,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13111.558688248702,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D1_s44": {
+      "arm": "D1",
+      "seed": 44,
+      "removed_pcs": [
+        1
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D1_s44",
+      "energy": 3.754267711308506,
+      "train_time_s": 122.13064191956073,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13205.531180800992,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D2_s42": {
+      "arm": "D2",
+      "seed": 42,
+      "removed_pcs": [
+        1,
+        2
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D2_s42",
+      "energy": 0.7507544381107442,
+      "train_time_s": 123.88804947771132,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13018.204796986158,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D2_s43": {
+      "arm": "D2",
+      "seed": 43,
+      "removed_pcs": [
+        1,
+        2
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D2_s43",
+      "energy": 0.7507544381107442,
+      "train_time_s": 127.50674497149885,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 12648.742624247085,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D2_s44": {
+      "arm": "D2",
+      "seed": 44,
+      "removed_pcs": [
+        1,
+        2
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D2_s44",
+      "energy": 0.7507544381107442,
+      "train_time_s": 132.4474305678159,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 12176.906664672608,
+      "slurm_job": "15999211",
+      "git": "fb20df2f2f262b7e4c196ee5d168da2d682ed5e4",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D3_s42": {
+      "arm": "D3",
+      "seed": 42,
+      "removed_pcs": [
+        1,
+        2,
+        3
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D3_s42",
+      "energy": 0.2144925936832186,
+      "train_time_s": 121.75325201731175,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13246.463427282259,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D3_s43": {
+      "arm": "D3",
+      "seed": 43,
+      "removed_pcs": [
+        1,
+        2,
+        3
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D3_s43",
+      "energy": 0.2144925936832186,
+      "train_time_s": 122.12734436523169,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13205.887742689232,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D3_s44": {
+      "arm": "D3",
+      "seed": 44,
+      "removed_pcs": [
+        1,
+        2,
+        3
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D3_s44",
+      "energy": 0.2144925936832186,
+      "train_time_s": 121.92796577326953,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 13227.48222503009,
+      "slurm_job": "15999273",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D4_s42": {
+      "arm": "D4",
+      "seed": 42,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D4_s42",
+      "energy": 0.12367655926047302,
+      "train_time_s": 134.94629935827106,
+      "peak_allocated_gib": 3.876500129699707,
+      "images_per_s": 11951.420733058798,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D4_s43": {
+      "arm": "D4",
+      "seed": 43,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D4_s43",
+      "energy": 0.12367655926047302,
+      "train_time_s": 135.8937017340213,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11868.099694249713,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D4_s44": {
+      "arm": "D4",
+      "seed": 44,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D4_s44",
+      "energy": 0.12367655926047302,
+      "train_time_s": 134.80898332688957,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11963.594414841225,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D5_s42": {
+      "arm": "D5",
+      "seed": 42,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D5_s42",
+      "energy": 0.20800506772737676,
+      "train_time_s": 134.30802478920668,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 12008.21769608519,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "d9a3464d243b0b6e",
+        "head": "81db293e26291dec",
+        "full": "284cb7fe11f5eb5d"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D5_s43": {
+      "arm": "D5",
+      "seed": 43,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D5_s43",
+      "energy": 0.20800506772737676,
+      "train_time_s": 134.81901077274233,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11962.704597488973,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "c1c88a1932e0467f",
+        "head": "ebcfacb6c75603f0",
+        "full": "ffef780935e90228"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "D5_s44": {
+      "arm": "D5",
+      "seed": 44,
+      "removed_pcs": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "run_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets/D5_s44",
+      "energy": 0.20800506772737676,
+      "train_time_s": 135.60593085829169,
+      "peak_allocated_gib": 3.875035285949707,
+      "images_per_s": 11893.28512250233,
+      "slurm_job": "15999376",
+      "git": "6249e38d508a7dcf9f428ca89ae1acc0d9ad807c",
+      "init_fingerprints": {
+        "body": "986cbc9f3d8527a6",
+        "head": "2b579c9d4b2f9a47",
+        "full": "06ec47bb797fc50a"
+      },
+      "checkpoint_epochs": [
+        0,
+        10,
+        25,
+        50,
+        100
+      ]
+    }
+  },
+  "unrun": [],
+  "provenance": {
+    "time_utc": "2026-12-16T17:58:01Z",
+    "argv": [
+      "scripts/16_report_p03.py"
+    ],
+    "git": {
+      "commit": "bd2cec19aeae0dd970c588bfe3b5ae398af55b00",
+      "dirty": true,
+      "dirty_files": [
+        "M results/03_fixed_pc_targets/gpu_ledger.csv",
+        " M results/03_fixed_pc_targets/gpu_ledger.json"
+      ],
+      "source": "git"
+    },
+    "packages": {
+      "python": "3.12.12",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "torchgeo": "0.10.1",
+      "timm": "1.0.32",
+      "rasterio": "1.5.2",
+      "pandas": "3.1.2",
+      "pyyaml": "6.0.5",
+      "matplotlib": "3.11.2"
+    },
+    "device": {
+      "host": "dlr-login2",
+      "slurm_job_id": null,
+      "slurm_job_name": null,
+      "cpus": 160
+    },
+    "config": {
+      "plan": "docs/plans/03_fixed_pc_targets.md",
+      "results_dir": "results/03_fixed_pc_targets",
+      "job_prefix": "p03-",
+      "data": {
+        "dataset": "EuroSATSpatial",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "bands": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B11",
+          "B12"
+        ],
+        "raster_indices_one_based": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          11,
+          12
+        ],
+        "image_size": 64,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ]
+      },
+      "spectral": {
+        "pixels_per_image": 64,
+        "pixel_seed": 2026,
+        "random_projection_seed": 31415,
+        "n_target_components": 3,
+        "diagnostic_representations": [
+          "raw",
+          "pc1",
+          "pc1-3",
+          "pc1-5",
+          "pc4-10",
+          "random3"
+        ]
+      },
+      "arms": {
+        "A": {
+          "name": "Raw",
+          "projection": "identity",
+          "removed_pcs": [],
+          "channels": 10,
+          "expected_energy_pct": 100.0
+        },
+        "D1": {
+          "name": "-PC1",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1
+          ],
+          "channels": 10,
+          "expected_energy_pct": 37.543
+        },
+        "D2": {
+          "name": "-PC1-2",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2
+          ],
+          "channels": 10,
+          "expected_energy_pct": 7.508
+        },
+        "D3": {
+          "name": "-PC1-3",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.145
+        },
+        "D4": {
+          "name": "-PC1-4",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "channels": 10,
+          "expected_energy_pct": 1.237
+        },
+        "D5": {
+          "name": "-PC1-3,9-10",
+          "projection": "pc_remove",
+          "removed_pcs": [
+            1,
+            2,
+            3,
+            9,
+            10
+          ],
+          "channels": 10,
+          "expected_energy_pct": 2.08
+        }
+      },
+      "model": {
+        "image_size": 64,
+        "patch_size": 8,
+        "in_chans": 10,
+        "mask_hidden": 48,
+        "encoder": {
+          "depth": 6,
+          "width": 192,
+          "heads": 3,
+          "mlp_ratio": 4
+        },
+        "decoder": {
+          "depth": 2,
+          "width": 128,
+          "heads": 4,
+          "mlp_ratio": 4
+        },
+        "qkv_bias": true,
+        "layernorm_eps": 1e-06
+      },
+      "train": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "epochs": 100,
+        "batch_size": 256,
+        "microbatch_size": 256,
+        "drop_last": true,
+        "lr_peak": 0.00015,
+        "warmup_epochs": 10,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.05,
+        "autocast": "bf16",
+        "flip_p": 0.5,
+        "checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50,
+          100
+        ],
+        "latest_every_epochs": 5,
+        "untimed_warmup_steps": 20,
+        "data_on_gpu": true,
+        "deterministic": true,
+        "deterministic_max_slowdown": 0.3,
+        "job_groups": [
+          [
+            "A",
+            "D2"
+          ],
+          [
+            "D1",
+            "D3"
+          ],
+          [
+            "D4",
+            "D5"
+          ]
+        ]
+      },
+      "eval": {
+        "pooling": "mean of the final normalized encoder tokens over all 64 patches, no mask, no augmentation",
+        "embed_dtype": "float32",
+        "probe": {
+          "scaler": "StandardScaler fitted on the labeled training examples of that probe",
+          "model": "LogisticRegression",
+          "alpha": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 2000,
+          "class_weight": null
+        },
+        "fewshot_shots": [
+          10,
+          100
+        ],
+        "fewshot_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "primary_epoch": 100
+      },
+      "decision": {
+        "kind": "fixed_pc",
+        "primary_arm": "D2",
+        "baseline_arm": "A",
+        "epoch": 100,
+        "go_mean_pp": 1.0,
+        "replicate_mean_pp": 0.5,
+        "replicate_seed_pp": 1.0,
+        "candidate_mean_pp": 1.0,
+        "test_min_mean_pp": 0.5,
+        "test_min_seeds_positive": 2,
+        "repro_flag_pp": 0.5,
+        "pilot02_A_val_f1": {
+          "42": 81.36,
+          "43": 82.08,
+          "44": 82.49
+        }
+      },
+      "budget": {
+        "gpu_hours": 1.5,
+        "fallback_epochs": 50,
+        "fallback_checkpoint_epochs": [
+          0,
+          10,
+          25,
+          50
+        ],
+        "fallback_warmup_epochs": 5
+      },
+      "reference_results_dir": "results/01_pilot",
+      "runs_subdir": "03_fixed_pc_targets",
+      "pilot02_results_dir": "results/02_efficiency",
+      "diagnostic": {
+        "mask_seed": 303,
+        "epoch": 100
+      },
+      "config_file": "configs/pilot03.yaml",
+      "paths": {
+        "data_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data",
+        "eurosat_root": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/eurosat",
+        "cache_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/cache",
+        "runs_dir": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae-data/runs/03_fixed_pc_targets",
+        "results": "/dss/dsstbyfs02/scratch/09/di24jef/eo-pca-mae/results/03_fixed_pc_targets"
+      }
+    }
+  }
+}
